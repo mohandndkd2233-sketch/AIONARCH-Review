@@ -1,0 +1,46 @@
+:root{color-scheme:dark;--bg:#070d1b;--panel:#101a2d;--panel2:#142139;--gold:#e9ae36;--text:#f5f7fb;--muted:#9ba9bd;--line:#26354d;--green:#48c78e;--red:#e47777}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2b47 0,transparent 50%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}.shell{width:min(980px,100%);margin:auto;padding:22px}.top,.brand,.section-title,.welcome,.account-head,.account-actions{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{justify-content:flex-start}.logo{width:46px;height:46px;border:1px solid #8c6826;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:900}.brand b{display:block;letter-spacing:1px}.brand i{color:var(--gold);font-style:normal}.brand small,.muted,.footnote{color:var(--muted)}.brand small{display:block;font-size:12px;margin-top:3px}.card{background:linear-gradient(145deg,#111d32,#0d1729);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 50px #0003}.login{width:min(430px,100%);margin:9vh auto 0}.spark{color:var(--gold);font-size:28px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800}h1{font-size:clamp(25px,5vw,36px);margin:8px 0}h2{font-size:20px;margin:0 0 5px}label{display:block;margin:18px 0 7px;font-size:13px;color:#c7d0df}input{width:100%;background:#091222;border:1px solid var(--line);border-radius:11px;padding:14px;color:var(--text);font:inherit}button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 16px}.primary{width:100%;margin-top:20px;background:linear-gradient(100deg,#c18a22,var(--gold));color:#1a160c;font-weight:900}.ghost{background:#1a2940;color:var(--text);border:1px solid var(--line)}.message{font-size:13px;color:#f0a0a0;min-height:20px}.welcome{margin:42px 0 22px}.owner-chip{border:1px solid #70551f;color:var(--gold);padding:10px 14px;border-radius:99px;background:#211b10}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.stats .card{padding:18px}.stats small{color:var(--muted)}.stats strong{display:block;font-size:30px;margin-top:7px}.accounts{margin-top:16px}.section-title{margin-bottom:18px}.account{padding:17px 0;border-top:1px solid var(--line)}.account-head{align-items:flex-start}.account-name{font-weight:750}.account-email,.account-date{font-size:12px;color:var(--muted);margin-top:4px;direction:ltr;text-align:right}.status{font-size:12px;padding:6px 10px;border-radius:30px;background:#26354d;white-space:nowrap}.status.active{color:var(--green);background:#123326}.status.pending{color:var(--gold);background:#342a15}.status.suspended{color:var(--red);background:#351c22}.account-actions{justify-content:flex-start;margin-top:13px;flex-wrap:wrap}.approve{background:#174532;color:#a8f0ca}.suspend{background:#45232a;color:#ffc0c0}.empty{padding:24px;text-align:center;color:var(--muted)}.footnote{text-align:center;font-size:12px;margin:22px 0}.danger-note{font-size:12px;color:#d9b66c;margin-top:8px}@media(max-width:620px){.shell{padding:15px}.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:1/-1}.card{padding:17px}.welcome{align-items:flex-start}.account-head{gap:8px}.account-name{font-size:14px}}
+/* Unified NEXORA owner controls */
+button{min-height:40px;padding:9px 15px;border-radius:10px;font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+button:focus-visible,input:focus-visible{outline:2px solid rgba(0,200,242,.78);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+input{min-height:44px;border-radius:10px;border-color:#30415b}
+.primary{border:1px solid #20b9df;background:linear-gradient(135deg,#35c8e8,#267fc0);color:#061725;box-shadow:0 5px 14px rgba(0,200,242,.16)}
+.primary:hover:not(:disabled){background:linear-gradient(135deg,#63def5,#329bd5);color:#061725}
+.ghost{background:#182840;border:1px solid #354965;color:#e6edf7}
+.ghost:hover:not(:disabled){background:#223752;border-color:#58718f;color:#fff}
+.approve{background:rgba(43,182,164,.14);border:1px solid rgba(43,182,164,.55);color:#8ce5d8}
+.suspend{background:rgba(217,107,112,.13);border:1px solid rgba(217,107,112,.55);color:#ffb9bd}
+.account-actions button{min-width:130px}
+@media(max-width:620px){.account-actions button{flex:1}}
+
+/* OWNER SUPPORT INBOX */
+.support-admin{margin-top:18px}.support-admin-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:16px}.support-admin-grid h3{font-size:14px;color:var(--gold);margin:8px 0 12px}.support-admin-list{display:flex;flex-direction:column;gap:10px;min-width:0}.support-ticket,.support-feedback{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b1628;min-width:0}.support-ticket-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.support-ticket-head strong,.support-feedback strong{font-size:13px;color:var(--text)}.support-ticket>small,.support-feedback small{display:block;color:var(--muted);font-size:10px;margin-top:7px;overflow-wrap:anywhere}.support-ticket>p,.support-feedback p{font-size:12px;line-height:1.8;color:#c5d1df;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}.support-ticket-badge{flex:none;padding:4px 8px;border-radius:99px;background:rgba(32,185,223,.12);color:#7bd9ee;font-size:10px}.support-ticket-badge.in_progress{background:rgba(233,174,54,.12);color:#f1cb79}.support-ticket-badge.resolved{background:rgba(72,199,142,.12);color:#8be0b5}.support-ticket-controls{display:flex;flex-direction:column;gap:8px;margin-top:12px}.support-ticket-controls select,.support-ticket-controls textarea{width:100%;background:#07111f;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;font-size:12px}.support-ticket-controls textarea{resize:vertical;line-height:1.7}.support-ticket-controls button{width:100%}.support-ticket-feedback{color:#a8d9c2;font-size:11px}.support-feedback{display:flex;flex-direction:column;gap:4px}.support-feedback strong{color:var(--gold)}@media(max-width:760px){.support-admin-grid{grid-template-columns:1fr}}
+
+/* AIONARCH identity */
+.logo .aionarch-mark{width:27px;height:27px;display:block}.logo{background:linear-gradient(145deg,rgba(233,174,54,.13),rgba(233,174,54,.04));box-shadow:0 0 22px rgba(233,174,54,.12)}
+
+/* AIONARCH owner console — premium finish */
+:root{--bg:#050a16;--panel:#0e1a30;--panel2:#14233b;--gold:#e8b64d;--text:#f5f7fb;--muted:#9aacc2;--line:rgba(145,177,211,.16)}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(39,92,145,.24),transparent 50%),#050a16}
+.shell{max-width:1120px;padding:clamp(16px,3vw,34px)}
+.top{padding:10px 0 25px;border-bottom:1px solid var(--line)}
+.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#172d49,#091426);color:#f4d28b;border:1px solid rgba(232,182,77,.5);box-shadow:0 0 30px rgba(232,182,77,.13)}
+.logo .aionarch-mark{width:36px;height:36px}
+.brand b{letter-spacing:2px;font-size:17px}.brand small{letter-spacing:.4px}
+.card{background:linear-gradient(145deg,rgba(17,31,52,.97),rgba(7,16,31,.98));border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 60px rgba(0,0,0,.22)}
+.login{width:min(470px,100%);margin:8vh auto 0;padding:clamp(24px,4vw,42px)}
+.spark{display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(232,182,77,.42);border-radius:18px;background:rgba(232,182,77,.08);font-size:25px}
+.eyebrow{letter-spacing:2.4px;color:#f0ce83}
+h1{font-size:clamp(27px,4vw,39px);letter-spacing:.5px}
+h2{color:#f1d49a}
+input{background:#071020;border:1px solid rgba(145,177,211,.22);border-radius:12px;min-height:49px}
+input:focus{outline:2px solid rgba(232,182,77,.28);border-color:#e8b64d}
+.primary{background:linear-gradient(110deg,#f1d18a,#dca83e);color:#16120a;border:1px solid rgba(255,231,178,.4);box-shadow:0 8px 24px rgba(232,182,77,.13);min-height:48px}
+.ghost{background:#14233b;border:1px solid var(--line);color:#e8eef7}
+.welcome{margin:36px 0 24px;padding:26px;border:1px solid rgba(232,182,77,.2);border-radius:20px;background:radial-gradient(circle at 10% 50%,rgba(45,147,183,.13),transparent 35%),linear-gradient(110deg,#0b1a30,#132640)}
+.owner-chip{background:rgba(232,182,77,.08);border-color:rgba(232,182,77,.35);color:#f2d28a}
+.stats .card{border-top:1px solid rgba(232,182,77,.32)}
+.stats strong{color:#f0c66d}
+.account{border-color:var(--line)}.account-name{color:#f5f7fb}
+.status{border:1px solid var(--line)}
+@media(max-width:620px){.welcome{padding:18px;gap:10px}.welcome h1{font-size:25px}.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:1/-1}}
