@@ -1,0 +1,296 @@
+# AIONARCH — Full Audit Findings & Remediation Plan
+**Date:** 2026-12-18  
+**Status:** Review in progress; no application code changed or deployed.
+
+## 1. Scope and source revisions
+
+This report records the review of the consolidated 111-file AIONARCH review snapshot and cross-checks against the source repositories and their current branch/CI state.
+
+- Review snapshot: `mohandndkd2233-sketch/AIONARCH-Review`, branch `main`.
+- Frontend source: `mohandndkd2233-sketch/NEXORA-`, branch `feat/aionarch-assistant-v3-ui-20261218`, commit `a6a7f9845d03dd3aab14cdd7ca21252e529198f4`.
+- AI Engine source: `mohandndkd2233-sketch/nexora-ai`, branch `feat/aionarch-assistant-v3-foundation-20261218`; latest observed CI head `94117af007c41217f16a576dfe100580427c7864`. The snapshot's older pinned source reference was `73aa9a2767196668174885c21a5f4e07fb124af4`.
+- Store API source: `mohandndkd2233-sketch/nexora-store-api`, branch `main`, tree `d2d5e8554ac218a115f5d37efa73bfc6a00e2377`.
+
+The consolidated snapshot is a review artifact, not a deployable project. It contains sanitized copies of configuration-bearing files and does not preserve the original deployment roots. Findings about sanitized files were cross-checked against original source files where possible.
+
+## 2. Executive summary
+
+The most important problem is not a single syntax defect: the assistant components are not yet connected as one finished product.
+
+1. The frontend's Assistant V3 cannot reach its planner because `window.AIONARCH_ASSISTANT_API_BASE` is read by the UI but is not configured in the reviewed frontend HTML or original Firebase config.
+2. The V3 planner Worker is a separate Worker, but its endpoint is not wired into the frontend. Its current Worker entry uses the deterministic planner in `assistant-v3/index.js`; the model-backed planner and command registry are separate modules and are not called by that entry.
+3. The WhatsApp extraction backend has meaningful regression coverage, but the reviewed frontend contains no WhatsApp review/approval UI or call to the extraction/order-creation endpoints. The Store API's human-reviewed WhatsApp order endpoint therefore has no demonstrated frontend caller.
+4. Smart Actions status updates have a real server-side route with tenant checks, idempotency, atomic audit writes, and read-back verification. The V3 frontend payload matches that route. However, date filters can be parsed by the planner and then silently omitted by the frontend/API path, and customer-name ambiguity handling needs hardening.
+5. Current CI is mixed: AI Engine planner and WhatsApp suites passed; Frontend validation failed on the reviewed branch; Store API validation failed on its latest observed main commit. Failure logs were not retrievable in this review, so root causes are not asserted.
+
+## 3. Confirmed findings
+
+### P1 — Assistant V3 frontend has no planner URL configured
+
+**Evidence**
+- `frontend/assistant-v3.js` reads `window.AIONARCH_ASSISTANT_API_BASE` and disables the send control when it is empty.
+- `frontend/index.html` configures only `window.NEXORA_STORE_API_BASE`.
+- The original `firebase-config.js` on the frontend source branch also configures only `NEXORA_STORE_API_BASE`; it does not set `AIONARCH_ASSISTANT_API_BASE`.
+- `ai-engine/assistant-v3/wrangler.toml` defines a separate Worker named `aionarch-assistant-v3`.
+
+**Impact**
+The Assistant V3 panel remains in its “engine not connected” state unless the missing planner URL is injected from an unobserved external runtime configuration. No such injection appears in the reviewed frontend files.
+
+**Required change**
+- Define one explicit environment-specific planner URL for production and preview.
+- Set it before `assistant-v3.js` loads.
+- Add a health-check/connection test and a frontend test asserting the URL is present.
+- Do not hardcode a guessed Workers.dev hostname; use the actual deployed Worker URL.
+
+### P1 — WhatsApp backend is not connected to a review-and-approval frontend
+
+**Evidence**
+- The AI Engine root `worker.js` imports and uses `whatsapp-intelligence-v2.js` for `orders_v2` extraction.
+- The Store API implements `/merchant/assistant-v2/whatsapp/orders`, requiring an authenticated active merchant, explicit human confirmation, and a stable requestId.
+- The reviewed frontend JavaScript contains no WhatsApp endpoint call, and the reviewed main page contains no WhatsApp review screen or order-approval UI.
+- The separate `ai-engine/assistant-v2/worker.js` returns reviewable drafts; its review gate explicitly sets `persistenceAllowed: false`.
+
+**Impact**
+The extraction logic can produce drafts, and the Store API can create a reviewed order, but the end-to-end user flow connecting extraction → editable review → explicit approval → Store API persistence is not demonstrated in the frontend.
+
+**Required change**
+- Build a dedicated WhatsApp review screen.
+- Show sender/thread boundaries and excluded export metadata.
+- Require explicit confirmation of customer identity, product catalog match, quantity, unit price, shipping, and discount.
+- Submit only the reviewed payload to the authenticated Store API endpoint with a stable requestId.
+- Display success only after the API verifies order and audit persistence.
+- Add end-to-end tests proving one sender/order cannot leak into another.
+
+### P1 — Date filters can be lost before a Smart Action executes
+
+**Evidence**
+- `ai-engine/assistant-v3/index.js` recognizes `today` and `yesterday` filters.
+- `frontend/assistant-v3.js` sends record number, customer name, governorate, and current status to `/merchant/assistant/status-update`, but does not send the planner's `filter` object or a date range.
+- The Store API handler `executeAssistantStatusUpdate` does not implement a date-period filter.
+
+**Impact**
+A command combining a customer/governorate with “today” or “yesterday” can be marked executable while the date constraint is discarded. The server may then update all records matching the remaining filters, not just the requested date range.
+
+**Required change**
+- Until server-side date filtering is implemented, the planner must refuse execution whenever a date-period filter is present.
+- Then implement date boundaries using trusted server-side timestamps and timezone `Africa/Cairo`.
+- Pass the filter through the frontend contract.
+- Add tests for today/yesterday combined with customer, governorate, current status, and bulk scope.
+
+### P1 — Customer-name ambiguity check can allow uncertain bulk updates
+
+**Evidence**
+- In `store-api/worker.js`, `executeAssistantStatusUpdate` builds `customerIdentities` from phone/customer identifiers and rejects only when the set has more than one identity.
+- Missing identities are filtered out before the set-size check.
+
+**Impact**
+If multiple records share the same customer name but some or all have no stable identity field, the set can have zero or one value and the ambiguity check may not reject the target set.
+
+**Required change**
+- Require every matched record to have a stable customer identity before allowing a multi-record customer-name update.
+- Reject when any identity is missing or when identities differ.
+- Prefer a verified customer ID/phone identity over display-name equality.
+- Add tests for duplicate names, missing phones, mixed present/missing identity, and one customer with multiple invoices.
+
+### P1 — Frontend and Store API CI are failing
+
+**Observed CI**
+- Frontend `Validate NEXORA frontend`: failed on branch `feat/aionarch-assistant-v3-ui-20261218`, head `a6a7f984`, run observed 2026-12-18 12:39 UTC.
+- Store API `Store API Worker Validation`: failed on `main`, head `d2d5e855`, run observed 2026-12-18 07:20 UTC.
+- Store API production deploy workflow also has recent failed runs on preceding main commits.
+- AI Engine `Assistant V3 planner tests` and `WhatsApp Intelligence v2 tests` both passed on head `94117af0`.
+
+**Limit**
+The GitHub job log artifacts were not available through the review connection, so the exact failure step and cause remain unverified.
+
+**Required change**
+- Retrieve the failing run logs in GitHub Actions.
+- Fix the actual failing syntax/test/deployment issue; do not infer the cause from the red status alone.
+- Require green frontend and Store API checks before merge/deploy.
+- Verify production Worker health and deployment revision after a successful deployment.
+
+### P2 — V3 model-backed planner and command registry are not connected to the V3 Worker entry
+
+**Evidence**
+- `assistant-v3/worker.js` imports `planAssistantCommand` from `assistant-v3/index.js`.
+- `assistant-v3/index.js` is a deterministic lexicon/rule planner.
+- `assistant-v3/command-planner.js` contains the Workers AI fallback and imports the capability registry.
+- `assistant-v3/command-registry.js` contains validation/execution adapter logic, but the V3 Worker entry does not call it.
+- `assistant-v3/wrangler.toml` has no AI binding.
+
+**Impact**
+The separately implemented AI fallback and registry are not part of the current V3 Worker request path. The deployed entry, if deployed as configured, is a deterministic planner, not the model-backed planner described by the unused module.
+
+**Required change**
+Choose one architecture and make the Worker entry call it explicitly:
+- deterministic-only planner, documented as such; or
+- model-backed planner with an AI binding, capability validation, and explicit trusted execution adapters.
+Do not advertise capabilities that the active entry does not use.
+
+### P2 — Multiple order-status vocabularies and endpoints coexist
+
+**Evidence**
+- `/merchant/assistant/status-update` supports order states `new`, `pending`, `processing`, `completed`.
+- `/merchant/assistant-v2/status` uses a different set including `new`, `processing`, `shipped`, `delivered`.
+- The main frontend order screen uses `new`, `processing`, `completed`, and `cancelled`.
+
+**Impact**
+Different assistant routes expose different status vocabularies and transition maps. This increases the chance of a command being accepted by one route and rejected or interpreted differently by another.
+
+**Required change**
+- Declare one canonical order status enum and transition table.
+- Map legacy values explicitly at the API boundary.
+- Retire the unused route only after confirming there are no callers.
+- Test every allowed and rejected transition.
+
+### P2 — WhatsApp approval and Smart Actions executor modules are partly scaffolding
+
+**Evidence**
+- `assistant-v2/whatsapp/review.js` deliberately returns `persistenceAllowed: false`.
+- `assistant-v2/smart-actions/executor.js` says it is not wired to a route or database in this milestone.
+- `assistant-v2/worker.js` exposes resolution/planning routes, but does not call `executeSmartAction`.
+- The worker health payload advertises `smartActionExecution: "client_firestore_audited"`, which does not describe the server executor module.
+
+**Impact**
+The repository contains planning, validation, and executor-contract code that should not be mistaken for a complete server-side execution path.
+
+**Required change**
+- Correct health/capability metadata to match the active route behavior.
+- Either wire the executor with trusted adapters and tests or remove/defer it.
+- Keep the Store API as the only trusted writer for the relevant operations.
+
+### P2 — Business assistant sends customer PII to the model and has dead context-building code
+
+**Evidence**
+- Store API `getMerchantAssistantCollection` includes order/invoice fields such as phone, customerPhone, customer, and address.
+- The AI Engine business route serializes the full `storeSnapshot` into `rawContext` and sends it to Workers AI.
+- The same route creates `sourceContext = {}` and builds `safeContext`, but `safeContext` is never used.
+- The system prompt says not to reveal customer phones/addresses, but the data is still sent to the model.
+- The system prompt says truncated collections are limited to 100 records, while Store API currently returns up to 1000 records per collection.
+
+**Impact**
+This is unnecessary exposure of customer personal data to the model and creates a mismatch between the prompt's stated data limit and the actual Store API response. Large snapshots may also exceed practical model context limits.
+
+**Required change**
+- Build the model context from a minimal allowlist of fields; remove phone, address, and unnecessary nested customer objects before sending.
+- Use the already validated snapshot as the source, but sanitize it deterministically.
+- Remove unused `sourceContext/safeContext` code or make the sanitized context the actual model input.
+- Align record limits and prompt wording; summarize or paginate large collections.
+
+### P2 — Assistant UI copy and example commands contradict the implementation
+
+**Evidence**
+- `frontend/index.html` says the assistant will not change data “in this stage”.
+- `frontend/assistant-v3.js` can directly call the Store API for eligible invoice/order status changes.
+- The UI example uses invoice number `INV-123`, while invoice creation generates numbers in the `NX-` format and the planner accepts only `NX`, `ORD`, or `ORDER` identifiers.
+
+**Required change**
+- Update the UI copy to say that only explicitly recognized status changes can execute after authenticated server validation; other actions remain plan/review-only.
+- Replace the invalid sample with a supported `NX-` invoice number.
+- Add a UI test that checks the sample command parses into an executable plan.
+
+### P3 — Documentation and branch/deployment status are inconsistent
+
+**Evidence**
+- AI Engine README describes legacy retirement on a separate cleanup branch and says the replacement has not started.
+- The reviewed feature branch still contains the root `worker.js`, root `wrangler.toml` named `nexora-ai-engine`, the WhatsApp V2 pipeline, and separate Assistant V2/V3 files.
+- The root Wrangler configuration deploys `worker.js`; the separate V3 Worker has its own Wrangler configuration.
+- The consolidated snapshot README/status files contain differing historical file counts and explicitly state that the snapshot is not deployable.
+
+**Required change**
+- Identify the one intended production Worker and one intended deployment branch.
+- Do not deploy the consolidated review snapshot.
+- Update README, PROJECT_MAP, and handoff docs to list active, retired, preview-only, and unconnected components accurately.
+- Keep original repo deploy roots and sanitized review copies separate.
+
+### P3 — Legacy client-side invoice assistant updater remains alongside the new Store API route
+
+**Evidence**
+- `frontend/invoices.js` still exposes `updateInvoicesStatusByAssistant`, which updates invoices directly through client Firestore batches and writes to `assistantActionLogs`.
+- V3 UI uses the authenticated Store API endpoint and a different audit path/shape.
+
+**Impact**
+Two separate invoice-status mutation paths can diverge in filtering, audit schema, batching, and verification behavior.
+
+**Required change**
+- Search all callers before removal.
+- Route all assistant-originated status changes through the Store API.
+- Keep ordinary manual invoice UI behavior separate if still required.
+- Add regression tests before retiring the old helper.
+
+## 4. Confirmed strengths to preserve
+
+- WhatsApp V2 regression suite covers sender/thread separation, export headers, message continuation, grounded evidence, ambiguous corrections, unknown shipping/discount, and product/quantity corrections.
+- The current AI Engine CI runs for WhatsApp Intelligence V2 and Assistant V3 planner passed on head `94117af0`.
+- Store API status update route checks authenticated identity, active merchant account, tenant-owned records, bounded batch size, idempotency, atomic status+audit writes, and persisted-state/audit verification.
+- WhatsApp order creation route requires explicit human review and a stable requestId, and records an idempotency/audit ledger.
+- Firestore rules are default-deny at the catch-all level and scope merchant-owned documents by UID.
+- Assistant V3 UI uses `textContent` rather than injecting model text as HTML.
+
+These safeguards should be retained while fixing the missing connections and test gaps.
+
+## 5. Ordered remediation plan
+
+### Phase A — Make the architecture explicit
+1. Choose the single production AI Worker and deployment branch.
+2. Mark root legacy worker, Assistant V2 Worker, and V3 Worker as production / preview / retired.
+3. Do not deploy until the branch, Wrangler entry point, bindings, and frontend API URL agree.
+
+### Phase B — Restore the V3 assistant connection
+1. Deploy or identify the intended V3 planner Worker URL.
+2. Configure `AIONARCH_ASSISTANT_API_BASE` in production and preview.
+3. Confirm `NEXORA_STORE_API_BASE` points to the intended Store API.
+4. Add health and end-to-end tests from the frontend through planner to Store API.
+
+### Phase C — Harden Smart Actions
+1. Block execution for date filters until server-side date filtering exists.
+2. Fix ambiguous customer identity handling.
+3. Unify order status vocabulary and transition rules.
+4. Display changed, matched, skipped, and failure counts to the user.
+5. Add tests for the V3 `/merchant/assistant/status-update` route; current Store API route tests do not include a named test for this path.
+6. Retire duplicate client-side assistant status mutation only after checking callers.
+
+### Phase D — Complete WhatsApp Intelligence
+1. Add the frontend review UI.
+2. Connect to the active extraction Worker.
+3. Show all extracted fields with evidence and unresolved reasons.
+4. Enforce catalog selection and explicit shipping/discount review.
+5. Submit confirmed orders to Store API with requestId.
+6. Verify order + audit and test duplicate retry behavior.
+
+### Phase E — Business context and privacy
+1. Strip customer phone/address and unnecessary nested customer objects before AI inference.
+2. Align context record limits and model prompt.
+3. Remove unused context-building code.
+4. Add tests proving sensitive fields are not included in model payloads.
+
+### Phase F — CI and release
+1. Retrieve exact logs for failing frontend and Store API workflows.
+2. Fix the actual failures.
+3. Ensure Assistant V2 tests run on the active feature branch or required pull requests.
+4. Require all relevant CI suites to pass.
+5. Deploy from the original source repositories only.
+6. Verify Worker health, Pages runtime configuration, and a controlled end-to-end status update and WhatsApp review flow.
+
+## 6. Test/CI evidence at review time
+
+| Repository / workflow | Observed result | Evidence |
+|---|---|---|
+| AI Engine — Assistant V3 planner tests | PASS | run `50294495586`, head `94117af0` |
+| AI Engine — WhatsApp Intelligence V2 tests | PASS | run `50294495305`, head `94117af0` |
+| Frontend — Validate NEXORA frontend | FAIL | run `50297022773`, head `a6a7f984` |
+| Store API — Store API Worker Validation | FAIL | run `50247237326`, head `d2d5e855` |
+| Store API — production deploy | Recent FAIL runs observed | latest observed deploy failure run `50247097356`, head `c58bb389` |
+
+Failure causes are **not yet confirmed** because the associated job logs were unavailable to this review connection. Do not treat the red status as proof of a specific source-code defect.
+
+## 7. Review boundaries / not yet verified
+
+- This is a code and integration review, not a live production transaction test.
+- Cloudflare runtime bindings, secret presence, deployed Worker versions, and Pages runtime variables were not read from the Cloudflare dashboard in this review.
+- The exact causes of failing GitHub Actions runs remain unknown until their logs are inspected.
+- The entire 111-file inventory was enumerated; deep line-by-line review focused on the critical frontend, WhatsApp, Smart Actions, Store API, configuration, test, and deployment paths. Unrelated storefront, invoice-print, catalog, owner-dashboard, and support modules still need their own full feature-specific pass before calling the entire application exhaustively audited.
+
+## 8. Change policy
+
+No source code was modified by this audit. The items above are findings and a proposed remediation backlog, not completed fixes. Apply changes on the original source branches in small, tested commits; do not edit the review snapshot as if it were the production source.
