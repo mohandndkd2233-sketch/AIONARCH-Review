@@ -1,0 +1,20 @@
+name: Assistant hardening syntax checks
+
+on:
+  push:
+    branches:
+      - feat/assistant-hardening-2026-12-14
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  worker-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Store API Worker module syntax
+        run: node --input-type=module --check < worker.js
