@@ -1,0 +1,6 @@
+name = "nexora-store-api"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+
+[env.preview]
+name = "nexora-store-api-assistant-v2-preview"
