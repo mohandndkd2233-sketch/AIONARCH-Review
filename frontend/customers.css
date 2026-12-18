@@ -1,0 +1,14 @@
+/* NEXORA AI - CUSTOMER MANAGEMENT */
+.nexora-customer-stats { margin-bottom: 16px; }
+.nexora-customer-money { font-size: 17px !important; overflow-wrap: anywhere; }
+.nexora-customers-panel { margin-top: 14px; }
+.nexora-customer-count { color: var(--muted); align-self: center; font-size: 13px; white-space: nowrap; }
+.nexora-customers-table { min-width: 850px; }
+.nexora-history-button { padding: 7px 11px; font-size: 12px; white-space: nowrap; }
+.nexora-customer-history { padding: 12px; background: var(--card-light); border: 1px solid var(--border); border-radius: 10px; }
+.nexora-customer-history > strong { display: block; color: var(--gold); margin-bottom: 12px; }
+.nexora-customer-history .orders-table { min-width: 500px; }
+@media (max-width: 700px) {
+    .nexora-customer-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nexora-customer-money { font-size: 14px !important; }
+}
