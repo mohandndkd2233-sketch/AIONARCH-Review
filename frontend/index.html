@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070d1b">
+    <meta name="application-name" content="AIONARCH">
+    <meta name="description" content="AIONARCH — BEYOND INTELLIGENCE. Intelligent Business Operating System.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2212%22 fill=%22%23070d1b%22/%3E%3Cpath d=%22M24 6 43 41H5Z%22 fill=%22none%22 stroke=%22%23e9ae36%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22m16 30 8-14 8 14m-13-5h10%22 fill=%22none%22 stroke=%22%23e9ae36%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+    <title>AIONARCH | BEYOND INTELLIGENCE.</title>
+    <script>
+      // Configure the production Store API before any assistant scripts initialize.
+      if (window.location.hostname === "nexora-7pe.pages.dev") {
+        window.NEXORA_STORE_API_BASE = "https://nexora-store-api.am9227862.workers.dev";
+      }
+    </script>
+    <link rel="stylesheet" href="style.css?v=aionarch-brand-20261216-1">
+<link rel="stylesheet" href="invoices.css">
+<link rel="stylesheet" href="customer-links.css">
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet" href="customers.css">
+<link rel="stylesheet" href="ui-system.css">
+<link rel="stylesheet" href="assistant-v3.css?v=20261218-1">
+  
+  <link rel="stylesheet" href="aionarch-section-backgrounds.css?v=20261217-7">
+  <link rel="stylesheet" href="aionarch-mobile-layout.css?v=20261217-1">
+</head>
+
+<body>
+
+<div id="app">
+
+<!-- =====================================
+     NEXORA AI - AUTHENTICATION SCREEN
+===================================== -->
+
+<section id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+        <div class="brand-logo auth-logo"><svg class="aionarch-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><ellipse cx="32" cy="32" rx="29" ry="10" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-34 32 32)"/><path d="M32 12 48 49H16L32 12Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m24 38 8-17 8 17m-12-6h8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="53" cy="17" r="2.8" fill="currentColor"/></svg></div>
+
+        <h1>AIONARCH</h1>
+        <p class="auth-subtitle">BEYOND INTELLIGENCE.</p>
+
+        <div id="authLoginForm">
+
+            <h2>مرحباً بعودتك</h2>
+            <p>سجل الدخول للوصول إلى نظامك التجاري</p>
+
+            <label for="loginEmail">البريد الإلكتروني</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="example@email.com"
+                autocomplete="email"
+            >
+
+            <label for="loginPassword">كلمة المرور</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="أدخل كلمة المرور"
+                autocomplete="current-password"
+            >
+
+            <button type="button" id="loginButton" class="primary-button">
+                تسجيل الدخول
+            </button>
+
+            <button type="button" id="forgotPasswordButton" class="auth-text-button">
+                نسيت كلمة المرور؟
+            </button>
+
+            <p class="auth-switch">
+                ليس لديك حساب؟
+                <button type="button" id="showRegisterButton">
+                    إنشاء حساب جديد
+                </button>
+            </p>
+
+        </div>
+
+        <div id="authRegisterForm" style="display:none;">
+
+            <h2>إنشاء حساب جديد</h2>
+            <p>ابدأ إدارة تجارتك مع AIONARCH</p>
+
+            <label for="registerName">اسم صاحب الحساب</label>
+            <input
+                type="text"
+                id="registerName"
+                placeholder="الاسم"
+                autocomplete="name"
+            >
+
+            <label for="registerEmail">البريد الإلكتروني</label>
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="example@email.com"
+                autocomplete="email"
+            >
+
+            <label for="registerPassword">كلمة المرور</label>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="أنشئ كلمة مرور"
+                autocomplete="new-password"
+            >
+
+            <button type="button" id="registerButton" class="primary-button">
+                إنشاء الحساب
+            </button>
+
+            <p class="auth-switch">
+                لديك حساب بالفعل؟
+                <button type="button" id="showLoginButton">
+                    تسجيل الدخول
+                </button>
+            </p>
+
+        </div>
+
+        <p id="authMessage" class="auth-message"></p>
+
+    </div>
+
+</section>
+
+<!-- END AUTHENTICATION SCREEN -->
+
+    <!-- HEADER -->
+  
+
+<header class="main-header">
+
+    <div class="brand">
+        <div class="brand-logo"><svg class="aionarch-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><ellipse cx="32" cy="32" rx="29" ry="10" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-34 32 32)"/><path d="M32 12 48 49H16L32 12Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m24 38 8-17 8 17m-12-6h8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="53" cy="17" r="2.8" fill="currentColor"/></svg></div>
+        <div class="brand-info">
+            <h1>AIONARCH</h1>
+            <p>INTELLIGENT BUSINESS SYSTEM</p>
+        </div>
+    </div>
+
+    <div class="header-actions">
+
+        <button type="button" class="header-action" id="backButton" title="رجوع" aria-label="رجوع">
+            <span>↩</span>
+        </button>
+
+        <button type="button" class="header-action" id="refreshButton" title="تحديث" aria-label="تحديث">
+            <span>⟳</span>
+        </button>
+
+        <button type="button" class="header-action" id="searchButton" title="بحث" aria-label="بحث">
+            <span>⌕</span>
+        </button>
+
+        <div class="notification-wrapper">
+
+            <button type="button" class="header-action" id="notificationsButton"
+                title="الإشعارات" aria-label="الإشعارات">
+                <span>🔔</span>
+                <i class="notification-dot"></i>
+            </button>
+
+            <div class="notification-panel" id="notificationPanel" style="display: none;">
+
+                <div class="notification-header">
+                    <h3>الإشعارات</h3>
+                    <span>مركز التنبيهات</span>
+                </div>
+
+                <div class="notification-content" id="notificationContent">
+                    <p>جارٍ تحميل الإشعارات...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="button" class="header-action" id="logoutButton"
+            title="تسجيل الخروج" aria-label="تسجيل الخروج">
+            <span>⇥</span>
+        </button>
+
+        <button class="menu-button" id="menuButton" type="button" aria-label="القائمة">
+            ☰
+        </button>
+
+    </div>
+
+</header>
+
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-layout" id="dashboardLayout" style="display: none;">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="sidebar-title">
+                    <span>✦</span>
+                    <h3>القائمة الرئيسية</h3>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#home" class="sidebar-link active" data-page="home">
+                        🏠 الرئيسية
+                    </a>
+
+                    <a href="#orders" class="sidebar-link" data-page="orders">
+                        📦 الطلبات
+                    </a>
+<a href="#products" class="sidebar-link" data-page="products">
+    🛍️ المنتجات والمخزون
+</a>
+                   <a href="#customers" class="sidebar-link" data-page="customers">
+    👥 العملاء
+</a>
+
+<a href="#customer-links" class="sidebar-link" data-page="customer-links">
+    🔗 روابط العملاء
+</a>
+                    <a href="#finance" class="sidebar-link" data-page="finance">
+                        💰 الحسابات
+                    </a>
+
+                  <a href="#invoices" class="sidebar-link" data-page="invoices">
+    🧾 الفواتير
+</a>
+
+                    <a href="#reports" class="sidebar-link" data-page="reports">
+                        📊 التقارير
+                    </a>
+<a href="#support" class="sidebar-link" data-page="support">
+                        🛟 مركز المساعدة والدعم
+                    </a>
+                    <a href="#settings" class="sidebar-link" data-page="settings">⚙️ إعدادات النظام</a>
+
+                    <a href="account.html" class="sidebar-link" data-page="account">
+                        🏬 بيانات المتجر
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <span>⚙️</span>
+                <span>الإعدادات</span>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HOME SECTION -->
+            <div class="home-section active" id="home">
+
+                <section class="welcome-section nx-home-hero">
+                    <div class="nx-home-copy">
+                        <span class="welcome-label">AIONARCH · INTELLIGENCE CENTER</span>
+                        <h2>إدارة أذكى. <span>رؤية أوسع.</span></h2>
+                        <p>منصة تشغيل ذكية تجمع عملياتك وقراراتك في مركز واحد.</p>
+                        <div class="nx-home-status-row">
+                            <div class="system-status"><span class="status-dot"></span> النظام جاهز</div>
+                            <span class="nx-home-caption">إدارة أذكى · رؤية أوضح · نمو أسرع</span>
+                        </div>
+                    </div>
+                    <div class="nx-brand-orbit" aria-hidden="true"><span class="orbit-core">A</span><i></i><b></b></div>
+                </section>
+
+                <!-- OVERVIEW -->
+                <section class="overview-section">
+                    <div class="section-heading">
+                        <div>
+                            <h3>نظرة عامة</h3>
+                            <p>مركز إدارة أعمالك</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <span>إجمالي الطلبات</span>
+                            <strong id="homeTotalOrders">0</strong>
+                            <small>محدث تلقائيًا</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>قيمة الطلبات</span>
+                            <strong id="homeTotalSales">0.00 ج.م</strong>
+                            <small>الطلبات غير الملغاة؛ لا تعني التحصيل الفعلي</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>العملاء</span>
+                            <strong id="homeTotalCustomers">0</strong>
+                            <small>حسب الطلبات المسجلة</small>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>المنتجات</span>
+                            <strong>متاح</strong>
+                            <small>إدارة المنتجات والكميات</small>
+                        </article>
+                    </div>
+                </section>
+
+                
+
+                <!-- MODULES -->
+                <section class="modules-section">
+                    <div class="section-heading">
+                        <div>
+                            <h3>أقسام النظام</h3>
+                            <p>كل أدوات إدارة تجارتك في مكان واحد</p>
+                        </div>
+                    </div>
+
+                    <div class="modules-grid">
+                        <article class="module-card" data-nav="orders">
+                            <span>📦</span>
+                            <h4>الطلبات</h4>
+                            <p>إدارة ومتابعة الطلبات</p>
+                        </article>
+
+                        <article class="module-card" data-nav="products">
+                            <span>🛍️</span>
+                            <h4>المنتجات والمخزون</h4>
+                            <p>إدارة المنتجات والكميات</p>
+                        </article>
+
+                        <article class="module-card" data-nav="customers">
+                            <span>👥</span>
+                            <h4>العملاء</h4>
+                            <p>ملفات وسجل العملاء</p>
+                        </article>
+
+                        <article class="module-card" data-nav="finance">
+                            <span>💰</span>
+                            <h4>الحسابات</h4>
+                            <p>الإيرادات والمصروفات</p>
+                        </article>
+
+                        <article class="module-card" data-nav="reports">
+                            <span>📊</span>
+                            <h4>التقارير</h4>
+                            <p>تحليل أداء التجارة</p>
+                        </article>
+
+                        <article class="module-card" data-nav="invoices">
+                            <span>🧾</span>
+                            <h4>الفواتير</h4>
+                            <p>إدارة وطباعة الفواتير</p>
+                        </article>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ORDERS SECTION -->
+            <section class="orders-section" id="orders">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>إدارة الطلبات</h3>
+                        <p>مركز متابعة وإدارة طلبات متجرك</p>
+                    </div>
+
+                    <button class="add-order-button" id="addOrderButton" type="button">
+                        + إضافة طلب
+                    </button>
+                </div>
+
+                <!-- ORDERS SUMMARY -->
+                <div class="orders-summary">
+                    <article class="stat-card">
+                        <span>إجمالي الطلبات</span>
+                        <strong id="totalOrders">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>طلبات جديدة</span>
+                        <strong id="newOrders">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>قيد التنفيذ</span>
+                        <strong id="processingOrders">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>طلبات مكتملة</span>
+                        <strong id="completedOrders">0</strong>
+                    </article>
+                </div>
+
+                <!-- ORDERS TABLE -->
+                <div class="orders-panel">
+                    <div class="orders-toolbar">
+                        <input
+                            type="search"
+                            id="orderSearch"
+                            placeholder="ابحث باسم العميل أو رقم الطلب..."
+                        >
+
+                        <select id="orderStatusFilter">
+                            <option value="all">كل الحالات</option>
+                            <option value="new">جديد</option>
+                            <option value="processing">قيد التنفيذ</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                    </div>
+
+                    <div class="orders-empty" id="ordersEmpty">
+                        <span>📦</span>
+                        <h3>لا توجد طلبات حتى الآن</h3>
+                        <p>ابدأ بإضافة أول طلب إلى متجرك</p>
+                    </div>
+
+                    <div class="orders-table-wrapper">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>المحافظة</th>
+                                    <th>الإجمالي</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+<!-- INVOICES SECTION -->
+<section id="invoices" class="page-section">
+    <div id="nexoraInvoicesSection"></div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products" class="page-section">
+    <div id="nexoraProductsSection"></div>
+</section>
+
+<!-- CUSTOMER LINKS SECTION -->
+<section id="customer-links" class="page-section">
+    <div id="customerLinksSection"></div>
+</section>
+
+            <!-- CUSTOMERS SECTION -->
+<section id="customers" class="page-section">
+    <div id="nexoraCustomersSection"></div>
+</section>
+
+            <section id="support" class="page-section">
+                <div class="section-header nx-help-heading">
+                    <div>
+                        <span class="nx-help-eyebrow">AIONARCH · HELP & SUPPORT</span>
+                        <h2>مركز المساعدة والدعم</h2>
+                        <p>معرفة موثوقة، تشخيص أولي، ومتابعة طلبات الدعم من مكان واحد.</p>
+                    </div>
+                    <span class="nx-help-status"><i></i> مركز الدعم متاح</span>
+                </div>
+
+                <div class="nx-help-hero">
+                    <div>
+                        <span class="nx-help-hero-kicker">كيف نقدر نساعدك؟</span>
+                        <h3>اكتب سؤالك أو اختار الموضوع المناسب</h3>
+                        <p>ابحث في الشروحات والأسئلة الشائعة، أو أرسل تذكرة لفريق الدعم.</p>
+                        <label class="nx-help-search">
+                            <span aria-hidden="true">⌕</span>
+                            <input id="nxHelpSearch" type="search" placeholder="ابحث عن الطلبات أو الفواتير أو المخزون..." autocomplete="off">
+                        </label>
+                    </div>
+                    <div class="nx-help-hero-mark" aria-hidden="true"><svg class="aionarch-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><ellipse cx="32" cy="32" rx="29" ry="10" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-34 32 32)"/><path d="M32 12 48 49H16L32 12Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m24 38 8-17 8 17m-12-6h8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="53" cy="17" r="2.8" fill="currentColor"/></svg></div>
+                </div>
+
+                <div class="nx-help-grid" id="nxHelpTopics">
+                    <a class="nx-help-topic" href="#nxHelpKnowledge" data-help-search="الطلبات إنشاء طلب تعديل حالة متابعة الطلبات">
+                        <span class="nx-help-topic-icon">📦</span><strong>إدارة الطلبات</strong><small>إضافة الطلبات ومتابعتها</small>
+                    </a>
+                    <a class="nx-help-topic" href="#nxHelpKnowledge" data-help-search="المنتجات المخزون السعر تكلفة الصور">
+                        <span class="nx-help-topic-icon">🛍️</span><strong>المنتجات والمخزون</strong><small>الأسعار والكميات والصور</small>
+                    </a>
+                    <a class="nx-help-topic" href="#nxHelpKnowledge" data-help-search="الفواتير pdf تحميل طباعة">
+                        <span class="nx-help-topic-icon">🧾</span><strong>الفواتير والتصدير</strong><small>إنشاء وطباعة الفواتير</small>
+                    </a>
+                    <a class="nx-help-topic" href="#nxHelpKnowledge" data-help-search="روابط العملاء المتجر الشحن طلب العميل">
+                        <span class="nx-help-topic-icon">🔗</span><strong>المتجر وروابط العملاء</strong><small>استقبال الطلبات أونلاين</small>
+                    </a>
+                    <a class="nx-help-topic" href="#nxHelpKnowledge" data-help-search="الحسابات المصروفات التقارير الأرباح">
+                        <span class="nx-help-topic-icon">📊</span><strong>الحسابات والتقارير</strong><small>المصروفات ومؤشرات الأداء</small>
+                    </a></div>
+
+                <div class="nx-help-columns">
+                    <div class="nx-help-main">
+                        <section class="nx-help-panel" id="nxHelpKnowledge">
+                            <div class="nx-help-panel-head">
+                                <div><span class="nx-help-eyebrow">KNOWLEDGE BASE</span><h3>مركز المعرفة</h3></div>
+                                <span class="nx-help-count" id="nxHelpResultCount">5 أدلة</span>
+                            </div>
+                            <div class="nx-help-articles" id="nxHelpArticles">
+                                <article class="nx-help-article" data-search="الطلبات إضافة طلب جديد تعديل الحالة تفاصيل العميل">
+                                    <span>01</span><div><h4>إدارة الطلبات</h4><p>أضف بيانات العميل والمنتجات، ثم تابع حالة الطلب من قائمة الطلبات.</p></div>
+                                </article>
+                                <article class="nx-help-article" data-search="المنتجات المخزون تكلفة الشراء سعر البيع الصور">
+                                    <span>02</span><div><h4>المنتجات والمخزون</h4><p>سجّل المنتج وسعر البيع والكمية. تكلفة الشراء اختيارية إذا لم تكن معروفة.</p></div>
+                                </article>
+                                <article class="nx-help-article" data-search="الفواتير إنشاء تحميل pdf طباعة">
+                                    <span>03</span><div><h4>الفواتير</h4><p>تُنشأ الفاتورة من الطلب، ويمكن فتح قسم الفواتير لمراجعتها وتصديرها.</p></div>
+                                </article>
+                                <article class="nx-help-article" data-search="روابط العملاء المتجر العام رابط الطلب الشحن">
+                                    <span>04</span><div><h4>روابط العملاء والمتجر</h4><p>جهّز بيانات المتجر والمنتجات والشحن، ثم شارك رابط المتجر لاستقبال الطلبات.</p></div>
+                                </article>
+                                <article class="nx-help-article" data-search="الحسابات المصروفات الأرباح التقارير تكلفة مجهولة">
+                                    <span>05</span><div><h4>الحسابات والتقارير</h4><p>سجّل المصروفات وراجع التقارير. الأرباح التقديرية تعتمد على التكاليف المسجلة فقط.</p></div>
+                                </article><p class="nx-help-empty" id="nxHelpNoResults" hidden>لا توجد مقالات مطابقة. جرّب كلمة بحث أخرى.</p>
+                            </div>
+                        </section>
+
+                        <section class="nx-help-panel" id="nxHelpFaq">
+                            <div class="nx-help-panel-head"><div><span class="nx-help-eyebrow">QUICK ANSWERS</span><h3>الأسئلة الشائعة</h3></div></div>
+                            <div class="nx-help-faq-list">
+                                <details><summary>ليه بيانات الحساب الجديد مش ظاهرة؟</summary><p>الحساب الجديد يبدأ بحالة انتظار التفعيل. بعد موافقة المالك وتسجيل الدخول بالحساب الصحيح، تظهر بيانات هذا التاجر فقط.</p></details>
+                                <details><summary>هل طلب المتجر بيخصم من المخزون؟</summary><p>نعم، طلب المتجر العام يتحقق من ملكية المنتج وتوفر الكمية، ثم يحفظ الطلب ويحدّث المخزون من خلال معاملة Firestore.</p></details>
+                                <details><summary>هل الربح المعروض نهائي؟</summary><p>لا. هو تقدير يعتمد على بيانات التكلفة والمصروفات المسجلة. التكلفة المجهولة لا تُعامل على أنها صفر.</p></details>
+                                <details><summary>هل المساعد الذكي يغيّر بياناتي؟</summary><p>المساعد يحلل بيانات النشاط، وينفذ أوامر تغيير حالات الفواتير الواضحة مباشرة مع التحقق من النتيجة.</p></details>
+                                <details><summary>ماذا أفعل لو الفاتورة لم تظهر؟</summary><p>تأكد من أن الطلب محفوظ بالحساب الحالي، ثم افتح قسم الفواتير وحدّث القائمة. إذا استمرت المشكلة، أرسل تذكرة دعم مع رقم الطلب دون مشاركة بيانات سرية.</p></details>
+                            </div>
+                        </section>
+
+                                            </div>
+
+                    <aside class="nx-help-side">
+                        <section class="nx-help-panel nx-help-ticket-panel" id="nxHelpTickets">
+                            <div class="nx-help-panel-head"><div><span class="nx-help-eyebrow">TECHNICAL SUPPORT</span><h3>تذكرة دعم فني</h3></div></div>
+                            <p class="nx-help-muted">لو المشكلة محتاجة متابعة، ابعت تفاصيلها وسيتم حفظها على حسابك لمراجعتها من فريق الدعم.</p>
+                            <form id="nxSupportTicketForm" class="nx-help-form">
+                                <label for="nxTicketSubject">عنوان المشكلة</label>
+                                <input id="nxTicketSubject" maxlength="120" required placeholder="مثال: الفاتورة لا يتم تحميلها">
+                                <label for="nxTicketCategory">القسم</label>
+                                <select id="nxTicketCategory" required>
+                                    <option value="technical">مشكلة تقنية</option>
+                                    <option value="orders">الطلبات</option>
+                                    <option value="products">المنتجات والمخزون</option>
+                                    <option value="billing">الحسابات والفواتير</option>
+                                    <option value="account">الحساب وتسجيل الدخول</option>
+                                    <option value="suggestion">اقتراح تطوير</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                                <label for="nxTicketMessage">تفاصيل المشكلة</label>
+                                <textarea id="nxTicketMessage" rows="4" maxlength="5000" required placeholder="اكتب ما حدث والخطوات التي سبقت المشكلة..."></textarea>
+                                <button class="primary-button" id="nxTicketSubmit" type="submit">إرسال التذكرة</button>
+                                <p id="nxTicketStatus" class="nx-help-form-status" role="status"></p>
+                            </form>
+                            <div class="nx-help-ticket-list-head"><strong>تذاكري السابقة</strong><button type="button" id="nxTicketsRefresh" class="secondary-button">تحديث</button></div>
+                            <div id="nxSupportTicketsList" class="nx-help-ticket-list"><p class="nx-help-muted">سجّل الدخول لعرض تذاكرك.</p></div>
+                        </section>
+
+                        <section class="nx-help-panel" id="nxHelpDiagnostics">
+                            <div class="nx-help-panel-head"><div><span class="nx-help-eyebrow">QUICK CHECK</span><h3>تشخيص الاتصال</h3></div></div>
+                            <p class="nx-help-muted">فحص أولي للاتصال بالخدمات، لا يقرأ بيانات الطلبات أو معلوماتك الخاصة.</p>
+                            <div id="nxSupportDiagnostics" class="nx-help-diagnostics">
+                                <p>لم يتم إجراء الفحص بعد.</p>
+                            </div>
+                            <button type="button" class="secondary-button" id="nxRunDiagnostics">بدء الفحص</button>
+                        </section>
+
+                        <section class="nx-help-panel" id="nxHelpUpdates">
+                            <div class="nx-help-panel-head"><div><span class="nx-help-eyebrow">PRODUCT NOTES</span><h3>التحديثات والإرشادات</h3></div></div>
+                            <ul class="nx-help-updates">
+                                <li><strong>روابط العملاء</strong><span>طلبات المتجر ترتبط بقائمة الطلبات والفواتير وتحديث المخزون.</span></li>
+                                <li><strong>مساعد الأعمال</strong><span>يعرض تنبيهات تشغيلية وتقديرات مع توضيح البيانات غير المتاحة.</span></li>
+                                <li><strong>الفواتير</strong><span>تم تجهيز تنسيق PDF بثلاث فواتير في الصفحة؛ يلزم اختبار التصدير الفعلي قبل اعتماد النتيجة.</span></li>
+                            </ul>
+                        </section>
+
+                        <section class="nx-help-panel" id="nxHelpFeedback">
+                            <div class="nx-help-panel-head"><div><span class="nx-help-eyebrow">YOUR VOICE</span><h3>قيّم تجربة الدعم</h3></div></div>
+                            <form id="nxSupportFeedbackForm" class="nx-help-form">
+                                <label for="nxFeedbackRating">تقييمك</label>
+                                <select id="nxFeedbackRating" required>
+                                    <option value="5">ممتاز – 5</option><option value="4">جيد جداً – 4</option><option value="3">جيد – 3</option><option value="2">يحتاج تحسين – 2</option><option value="1">غير مرضٍ – 1</option>
+                                </select>
+                                <label for="nxFeedbackMessage">اقتراح أو تعليق (اختياري)</label>
+                                <textarea id="nxFeedbackMessage" rows="3" maxlength="1200" placeholder="إيه اللي ممكن نحسنه؟"></textarea>
+                                <button type="submit" class="secondary-button" id="nxFeedbackSubmit">إرسال التقييم</button>
+                                <p id="nxFeedbackStatus" class="nx-help-form-status" role="status"></p>
+                            </form>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="settings" class="page-section">
+                <div class="section-header">
+                    <div>
+                        <span class="nx-ai-eyebrow">AIONARCH · PREFERENCES</span>
+                        <h2>إعدادات المتجر والتشغيل</h2>
+                        <p>إدارة بيانات المتجر والإعدادات الافتراضية للفواتير والطلبات والتصدير.</p>
+                    </div>
+                </div>
+                <div class="orders-panel" style="display:grid;gap:16px">
+                    <div class="order-form-row">
+                        <label>اسم المتجر<input id="cfg-store-name" type="text" maxlength="120" placeholder="اسم المتجر"></label>
+                        <label>رقم الهاتف<input id="cfg-store-phone" type="tel" maxlength="30" placeholder="رقم التواصل"></label>
+                    </div>
+                    <div class="order-form-row">
+                        <label>العملة<input id="cfg-currency" type="text" value="ج.م" maxlength="8"></label>
+                        <label>الشعار (رابط صورة)<input id="cfg-store-logo" type="url" placeholder="https://..."></label>
+                    </div>
+                    <div class="order-form-row">
+                        <label>المنتج الافتراضي<input id="cfg-main-product" type="text" maxlength="120"></label>
+                        <label>الشحن الافتراضي<input id="cfg-default-shipping" type="number" min="0" step="0.01"></label>
+                    </div>
+                    <label>ملاحظة افتراضية للطلب<textarea id="cfg-default-note" rows="2" maxlength="500"></textarea></label>
+                    <div class="order-form-row">
+                        <label>اسم ملف Excel<input id="cfg-excel-filename" type="text" value="aionarch-invoices.xlsx" maxlength="100"></label>
+                        <label>عدد الفواتير في الصفحة<select id="cfg-per-page"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:18px">
+                        <label><input id="cfg-show-shipping" type="checkbox" checked> إظهار الشحن في الفاتورة</label>
+                        <label><input id="cfg-sound-alerts" type="checkbox" checked> تنبيهات صوتية</label>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                        <button id="cfg-save-btn" class="primary-button" type="button">حفظ الإعدادات</button>
+                        <button id="cfg-reset-btn" class="secondary-button" type="button">استعادة الافتراضي</button>
+                        <span id="cfg-status-msg" role="status" aria-live="polite"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reports" class="page-section">
+                <div id="nexoraReportsSection"></div>
+            </section>
+
+            <section id="assistant" class="page-section">
+                <div class="section-header nx-assistant-header">
+                    <div>
+                        <span class="nx-assistant-eyebrow">AIONARCH INTELLIGENCE CENTER</span>
+                        <h2>المساعد الذكي | مركز الأوامر الذكية</h2>
+                        <p>كلّم AIONARCH بطريقتك، وهو يفهم طلبك ويسألك لو في حاجة محتاجة توضيح.</p>
+                    </div>
+                </div>
+                <div class="nx-assistant-shell">
+                    <div class="nx-assistant-chat">
+                        <div class="nx-assistant-top">
+                            <strong>المساعد الذكي</strong>
+                            <span id="nxAssistantState" class="nx-assistant-state">جارٍ فحص الاتصال</span>
+                        </div>
+                        <p class="nx-assistant-intro">اكتب أمرًا عاديًا زي ما بتتكلم. المساعد مش هيخمن بيانات ناقصة، ومش هيغيّر أي بيانات في المرحلة دي.</p>
+                        <div id="nxAssistantMessages" class="nx-assistant-messages" aria-live="polite"></div>
+                        <div id="nxAssistantPlan" class="nx-assistant-plan" hidden></div>
+                        <div class="nx-assistant-examples">
+                            <button type="button" class="nx-assistant-example" data-assistant-example="بص وريني كل الطلبات">وريني الطلبات</button>
+                            <button type="button" class="nx-assistant-example" data-assistant-example="غير حالة الفاتورة رقم INV-123 إلى مدفوعة">تغيير حالة فاتورة</button>
+                            <button type="button" class="nx-assistant-example" data-assistant-example="امسح الفاتورة رقم INV-123">حذف فاتورة</button>
+                        </div>
+                        <div class="nx-assistant-composer">
+                            <textarea id="nxAssistantInput" rows="2" placeholder="قولّي عايز تعمل إيه..." aria-label="اكتب أمرك للمساعد" disabled></textarea>
+                            <button id="nxAssistantSend" type="button" disabled>إرسال</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="order-modal" id="addOrderModal" role="dialog"
+                 aria-modal="true" aria-labelledby="addOrderModalTitle">
+                <div class="order-modal-content">
+                    <div class="order-modal-header">
+                        <h3 id="addOrderModalTitle">إضافة طلب جديد</h3>
+                        <button type="button" id="closeOrderModal" aria-label="إغلاق">✕</button>
+                    </div>
+
+            <form id="addOrderForm">
+
+                <label>اسم العميل</label>
+                <input type="text" id="customerName" required>
+
+                <label>رقم الهاتف</label>
+                <input type="tel" id="customerPhone" required>
+
+<label>المحافظة</label>
+<input type="text" id="customerGovernorate" required>
+
+<label>المنطقة</label>
+<input type="text" id="customerArea" placeholder="مثال: سمالوط">
+
+<label>العنوان بالتفصيل</label>
+<textarea id="customerAddress" required></textarea>
+
+                <div class="order-form-row">
+
+                    <div>
+                        <label>اسم المنتج</label>
+                        <input type="text" id="orderProduct" required>
+                    </div>
+
+                    <div>
+                        <label>الكمية</label>
+                        <input
+                            type="number"
+                            id="orderQuantity"
+                            min="1"
+                            value="1"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="order-form-row">
+
+                    <div>
+                        <label>سعر الوحدة</label>
+                        <input
+                            type="number"
+                            id="orderPrice"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>الشحن</label>
+                        <input
+                            type="number"
+                            id="orderShipping"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+                    </div>
+
+                </div>
+
+                <label>ملاحظة</label>
+                <textarea id="orderNote"></textarea>
+
+                <button type="submit" class="save-order-button">
+                    حفظ الطلب
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <span>AIONARCH</span>
+        <span>Intelligent Business Operating System</span>
+    </footer>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="firebase-config.js?v=20261216-47"></script>
+<script src="script.js?v=20261218-5"></script>
+<script src="customers.js"></script>
+<script src="auth.js"></script>
+<script src="support.js"></script>
+<script src="header-actions.js"></script>
+<script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="invoices.js?v=20261217-2"></script>
+<script src="customer-links.js"></script>
+<script src="products.js"></script>
+<script src="finance.js"></script>
+<script src="reports.js"></script>
+<script src="settings.js?v=20261214-1"></script>
+<script src="assistant-v3.js?v=20261218-1"></script>
+
+\n
+  
+
+</body>
+</html>
