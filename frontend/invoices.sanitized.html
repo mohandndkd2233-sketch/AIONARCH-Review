@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قسم الفواتير - AIONARCH</title>
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-card: #0e1626;
+      --bg-input: #080d18;
+      --gold: #f5b921;
+      --gold-soft: rgba(245, 185, 33, 0.14);
+      --border: rgba(245, 185, 33, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* القائمة الجانبية */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .brand span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .main-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: right;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .nav-icon {
+      font-size: 15px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .optional-tag {
+      margin-right: auto;
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+
+    .activation-card {
+      margin-top: 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .activation-icon {
+      font-size: 20px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .activation-card h3 {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .activation-card p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 2px 0 6px;
+    }
+
+    .activation-card span {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      flex: 1;
+      padding: 18px;
+      max-width: 1150px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .page-title {
+      font-size: 22px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-excel {
+      padding: 9px 15px;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pdf3 {
+      padding: 9px 15px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #070b14;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filters-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filters-bar select,
+    .filters-bar input,
+    .filters-bar button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .filters-bar button {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--bg-input);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .empty-msg {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* التجاوب مع الموبايل */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 90;
+    }
+
+    @media (max-width: 850px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        z-index: 100;
+        transform: translateX(100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+    }
+  </style>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<meta name="application-name" content="AIONARCH">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2212%22 fill=%22%23070d1b%22/%3E%3Cpath d=%22M24 6 43 41H5Z%22 fill=%22none%22 stroke=%22%23e9ae36%22 stroke-width=%223%22/%3E%3C/svg%3E">
+  <style>\n.aionarch-brand-icon{display:grid;place-items:center;color:#e9ae36;background:linear-gradient(145deg,rgba(233,174,54,.16),rgba(233,174,54,.04));border:1px solid rgba(233,174,54,.35);border-radius:12px}.aionarch-brand-icon .aionarch-mark{width:30px;height:30px}\n  </style>\n</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon aionarch-brand-icon"><svg class="aionarch-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5.5 43 40H5L24 5.5Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="m16.5 29.5 7.5-13 7.5 13M19.5 24.5h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="5.5" r="2.2" fill="currentColor"/></svg></div>
+          <div>
+            <h1>AIONARCH</h1>
+            <span>شريك نجاح متجرك</span>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <a href="index.html#dashboard" class="nav-link">
+            <span class="nav-icon">⌂</span>
+            <span>لوحة التحكم</span>
+          </a>
+
+          <a href="index.html#orders" class="nav-link">
+            <span class="nav-icon">🛒</span>
+            <span>الطلبات</span>
+          </a>
+
+          
+
+          <a href="index.html#customer-links" class="nav-link">
+            <span class="nav-icon">🔗</span>
+            <span>روابط طلبات العملاء</span>
+          </a>
+
+          <a href="invoices.html" class="nav-link active">
+            <span class="nav-icon">▤</span>
+            <span>الفواتير</span>
+          </a>
+
+          <a href="index.html#products" class="nav-link">
+            <span class="nav-icon">◇</span>
+            <span>المنتجات</span>
+          </a>
+
+          <a href="index.html#inventory" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>المخزون</span>
+          </a>
+
+          <a href="index.html#customers" class="nav-link">
+            <span class="nav-icon">♙</span>
+            <span>العملاء</span>
+          </a>
+
+          <a href="index.html#shipping" class="nav-link">
+            <span class="nav-icon">🚚</span>
+            <span>إدارة الشحن</span>
+            <span class="optional-tag">اختياري</span>
+          </a>
+
+          <a href="index.html#accounts" class="nav-link">
+            <span class="nav-icon">◉</span>
+            <span>الحسابات والأرباح</span>
+          </a>
+
+          <a href="index.html#reports" class="nav-link">
+            <span class="nav-icon">▥</span>
+            <span>التقارير والإحصائيات</span>
+          </a>
+
+          <a href="index.html#store" class="nav-link">
+            <span class="nav-icon">🏬</span>
+            <span>بيانات المتجر</span>
+          </a>
+
+          <a href="index.html#settings" class="nav-link">
+            <span class="nav-icon">⚙</span>
+            <span>الإعدادات</span>
+          </a>
+
+          <a href="index.html#support" class="nav-link">
+            <span class="nav-icon">☏</span>
+            <span>الدعم والمساعدة</span>
+          </a>
+
+          <a href="account.html" class="nav-link">
+            <span class="nav-icon">♙</span>
+            <span>حسابي</span>
+          </a>
+
+          <button type="button" id="sidebarLogoutBtn" class="nav-link">
+            <span class="nav-icon">↪</span>
+            <span>تسجيل الخروج</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="activation-card">
+        <div class="activation-icon">🛡</div>
+        <h3>تفعيل دائم</h3>
+        <p>مدفوع مرة واحدة فقط</p>
+        <span>AIONARCH</span>
+      </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <div class="page-header">
+        <div class="header-right">
+          <button type="button" class="menu-toggle" id="menuToggle">☰</button>
+          <h1 class="page-title">الفواتير</h1>
+        </div>
+        <a href="index.html" class="back-link">لوحة التحكم</a>
+      </div>
+
+      <!-- أزرار التصدير والطباعة 3 فواتير في الورقة -->
+      <div class="toolbar-actions">
+        <button id="export-excel-btn" type="button" class="btn-excel">
+          تصدير Excel
+        </button>
+        <button id="print-pdf-btn" type="button" class="btn-pdf3">
+          طباعة / PDF (3 فواتير في الورقة)
+        </button>
+      </div>
+
+      <div class="filters-bar">
+        <select id="filter-gov">
+          <option value="">كل المحافظات</option>
+        </select>
+
+        <select id="filter-area">
+          <option value="">كل المناطق</option>
+        </select>
+
+        <input id="filter-date" type="date" />
+
+        <button id="clear-date-btn" type="button">كل الأيام</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الفاتورة</th>
+              <th>العميل</th>
+              <th>الهاتف</th>
+              <th>المحافظة</th>
+              <th>المنطقة</th>
+              <th>المنتجات</th>
+              <th>الإجمالي</th>
+              <th>المصدر</th>
+            </tr>
+          </thead>
+          <tbody id="invoices-tbody">
+            <tr>
+              <td colspan="8" class="empty-msg">لا توجد فواتير معروضة حالياً.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      getDocs,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "__REDACTED_FIREBASE_WEB_API_KEY__",
+      authDomain: "smart-orders-saas.firebaseapp.com",
+      projectId: "smart-orders-saas",
+      storageBucket: "smart-orders-saas.firebasestorage.app",
+      messagingSenderId: "178174710365",
+      appId: "1:178174710365:web:23fbaea40ff21249e0b3b4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // قائمة الموبايل
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      sidebarOverlay.classList.toggle("open");
+    });
+
+    sidebarOverlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      sidebarOverlay.classList.remove("open");
+    });
+
+    document.getElementById("sidebarLogoutBtn").addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        window.location.href = "index.html";
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    let allInvoicesData = [];
+    let currentFilteredInvoices = [];
+    let liveMerchantBranding = { companyName: "", companyLogo: "" };
+
+    function getCustomerName(inv) {
+      return String(
+        inv.customerName ||
+        inv.customer?.name ||
+        inv.clientName ||
+        inv.name ||
+        "—"
+      ).trim();
+    }
+
+    function getCustomerPhone(inv) {
+      return String(
+        inv.customerPhone ||
+        inv.customer?.phone ||
+        inv.phone ||
+        "—"
+      ).trim();
+    }
+
+    function getAddressValue(inv) {
+      return String(
+        inv.address ||
+        inv.customer?.address ||
+        inv.customerAddress ||
+        "—"
+      ).trim();
+    }
+
+    function getGovValue(inv) {
+      return String(
+        inv.governorate ||
+        inv.customer?.governorate ||
+        inv.city ||
+        inv.customer?.city ||
+        inv.gov ||
+        ""
+      ).trim();
+    }
+
+    function getAreaValue(inv) {
+      const directArea = String(
+        inv.area ||
+        inv.customer?.area ||
+        inv.region ||
+        inv.customer?.region ||
+        inv.district ||
+        inv.neighborhood ||
+        inv.cityArea ||
+        ""
+      ).trim();
+
+      if (directArea) return directArea;
+
+      const addr = getAddressValue(inv);
+      if (!addr || addr === "—") return "";
+
+      const parts = addr.split(/[-–—،,\/|]+/).map((p) => p.trim()).filter(Boolean);
+      if (parts.length > 1) {
+        return parts[0];
+      }
+
+      return addr.length <= 25 ? addr : "";
+    }
+
+    function isGenericBundleLabel(name) {
+      const clean = String(name || "").trim().toLowerCase();
+      if (!clean) return true;
+      return (
+        clean.includes("باقة الطلب الأساسي") ||
+        clean.includes("باقة الطلب الاساسي") ||
+        clean.includes("الباقة الأساسية") ||
+        clean.includes("الباقة الاساسية") ||
+        clean === "باقة"
+      );
+    }
+
+    function getSavedMainProduct() {
+      if (window.mainProduct && !isGenericBundleLabel(window.mainProduct)) {
+        return String(window.mainProduct).trim();
+      }
+      const keys = ["mainProduct", "baseProduct", "selectedMainProduct"];
+      for (const k of keys) {
+        const v = localStorage.getItem(k);
+        if (v && !isGenericBundleLabel(v)) {
+          return String(v).trim();
+        }
+      }
+      try {
+        const s = JSON.parse(localStorage.getItem("merchant_order_settings_v1") || "{}");
+        if (s && s.defaultPrimaryName && !isGenericBundleLabel(s.defaultPrimaryName)) {
+          return String(s.defaultPrimaryName).trim();
+        }
+      } catch (_) {}
+      return "";
+    }
+
+    function getRealProductName(inv, fallbackName = "") {
+      const savedMain = getSavedMainProduct();
+      if (savedMain) return savedMain;
+
+      const items = Array.isArray(inv?.items) ? inv.items : [];
+
+      for (const item of items) {
+        if (!item) continue;
+        const candidate =
+          typeof item === "string"
+            ? item
+            : (item.productName || item.title || item.name || item.itemName || "");
+        if (candidate && !isGenericBundleLabel(candidate)) {
+          return String(candidate).trim();
+        }
+      }
+
+      const extraCandidates = [
+        inv?.productName,
+        inv?.mainProduct,
+        inv?.selectedProduct,
+        inv?.customerLinkProduct,
+        inv?.linkTitle
+      ];
+
+      for (const c of extraCandidates) {
+        if (c && !isGenericBundleLabel(c)) {
+          return String(c).trim();
+        }
+      }
+
+      if (fallbackName && !isGenericBundleLabel(fallbackName)) {
+        return String(fallbackName).trim();
+      }
+
+      return "المنتج المطلوب";
+    }
+
+    function getItemsText(inv) {
+      const items = Array.isArray(inv?.items) ? inv.items : [];
+      if (items.length === 0) {
+        return getRealProductName(inv, inv?.productsText || inv?.products || "—");
+      }
+
+      const realProduct = getRealProductName(inv);
+
+      return items
+        .map((item) => {
+          if (typeof item === "string") {
+            return isGenericBundleLabel(item) ? realProduct : item;
+          }
+          const rawName = item.name || item.title || item.productName || "منتج";
+          const finalName = isGenericBundleLabel(rawName) ? realProduct : rawName;
+          const qty = item.quantity ?? item.qty ?? 1;
+          return `${finalName} (${qty})`;
+        })
+        .join("، ");
+    }
+
+    function getTotalValue(inv) {
+      return (
+        inv.total ??
+        inv.pricing?.grandTotal ??
+        inv.pricing?.itemsTotal ??
+        inv.totalAmount ??
+        inv.totalPrice ??
+        0
+      );
+    }
+
+    function extractBrandingFromObject(obj) {
+      if (!obj || typeof obj !== "object") return { companyName: "", companyLogo: "" };
+      const storeObj = (obj.store && typeof obj.store === "object") ? obj.store : obj;
+
+      const companyName =
+        storeObj.storeName || storeObj.companyName || storeObj.businessName ||
+        storeObj.shopName || storeObj.brandName || storeObj.name ||
+        obj.storeName || obj.companyName || obj.name || "";
+
+      const companyLogo =
+        storeObj.storeLogo || storeObj.companyLogo || storeObj.logoUrl ||
+        storeObj.logo || storeObj.image || storeObj.avatar ||
+        obj.storeLogo || obj.companyLogo || obj.logoUrl || obj.logo || "";
+
+      return {
+        companyName: String(companyName || "").trim(),
+        companyLogo: String(companyLogo || "").trim()
+      };
+    }
+
+    function getMerchantBranding() {
+      let companyName = (liveMerchantBranding && liveMerchantBranding.companyName) || "";
+      let companyLogo = (liveMerchantBranding && liveMerchantBranding.companyLogo) || "";
+
+      try {
+        if (window.NexoraStoreProfile && typeof window.NexoraStoreProfile.getProfile === "function") {
+          const sp = window.NexoraStoreProfile.getProfile() || {};
+          if (!companyName && sp.storeName) companyName = String(sp.storeName).trim();
+          if (!companyLogo && sp.logoDataUrl) companyLogo = String(sp.logoDataUrl).trim();
+        }
+      } catch (_) {}
+
+      if (!companyName || !companyLogo) {
+        try {
+          const lastRaw = localStorage.getItem("nexora_store_profile_last_v1");
+          if (lastRaw) {
+            const lastParsed = JSON.parse(lastRaw);
+            if (!companyName && lastParsed.storeName) companyName = String(lastParsed.storeName).trim();
+            if (!companyLogo && lastParsed.logoDataUrl) companyLogo = String(lastParsed.logoDataUrl).trim();
+          }
+          if (!companyName || !companyLogo) {
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && k.startsWith("nexora_store_profile_v1_")) {
+                const parsed = JSON.parse(localStorage.getItem(k) || "{}");
+                if (!companyName && parsed.storeName) companyName = String(parsed.storeName).trim();
+                if (!companyLogo && parsed.logoDataUrl) companyLogo = String(parsed.logoDataUrl).trim();
+                if (companyName && companyLogo) break;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      const globals = [window.storeData, window.storeInfo, window.merchantProfile];
+      for (const g of globals) {
+        const b = extractBrandingFromObject(g);
+        if (!companyName && b.companyName) companyName = b.companyName;
+        if (!companyLogo && b.companyLogo) companyLogo = b.companyLogo;
+      }
+
+      const keys = [
+        "storeData", "storeInfo", "storeProfile", "storeSettings", "myStore",
+        "merchantProfile", "merchant_profile", "companySettings", "userProfile", "currentUser"
+      ];
+
+      for (const k of keys) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const b = extractBrandingFromObject(JSON.parse(raw));
+          if (!companyName && b.companyName) companyName = b.companyName;
+          if (!companyLogo && b.companyLogo) companyLogo = b.companyLogo;
+        } catch (_) {}
+      }
+
+      if (!companyName) companyName = localStorage.getItem("storeName") || localStorage.getItem("companyName") || "";
+      if (!companyLogo) companyLogo = localStorage.getItem("storeLogo") || localStorage.getItem("companyLogo") || "";
+
+      return { companyName, companyLogo };
+    }
+
+    async function loadMerchantProfileFromFirestore(uid) {
+      try {
+        const spSnap = await getDoc(doc(db, "storeProfiles", uid));
+        if (spSnap.exists()) {
+          const d = spSnap.data() || {};
+          liveMerchantBranding = {
+            companyName: String(d.storeName || d.companyName || "").trim() || liveMerchantBranding.companyName,
+            companyLogo: String(d.logoDataUrl || d.companyLogo || "").trim() || liveMerchantBranding.companyLogo,
+          };
+          if (liveMerchantBranding.companyName && liveMerchantBranding.companyLogo) return;
+        }
+      } catch (_) {}
+
+      const cols = ["stores", "merchants", "users"];
+      for (const colName of cols) {
+        try {
+          const snap = await getDoc(doc(db, colName, uid));
+          if (snap.exists()) {
+            const b = extractBrandingFromObject(snap.data() || {});
+            liveMerchantBranding = {
+              companyName: b.companyName || liveMerchantBranding.companyName,
+              companyLogo: b.companyLogo || liveMerchantBranding.companyLogo,
+            };
+            if (liveMerchantBranding.companyName && liveMerchantBranding.companyLogo) return;
+          }
+        } catch (_) {}
+      }
+    }
+
+    async function fetchOrdersForMerchant(uid) {
+    if (!uid) return [];
+
+    const ordersRef = collection(db, "orders");
+
+    const q = query(
+        ordersRef,
+        where("merchantId", "==", uid)
+    );
+
+    const snap = await getDocs(q);
+
+    return snap.docs.map((docSnap) => ({
+        id: docSnap.id,
+        ...docSnap.data()
+    }));
+}
+    function populateFilters(invoices) {
+      const govSelect = document.getElementById("filter-gov");
+      const areaSelect = document.getElementById("filter-area");
+      if (!govSelect || !areaSelect) return;
+
+      const selectedGov = govSelect.value;
+      const selectedArea = areaSelect.value;
+
+      const govs = [...new Set(invoices.map(getGovValue).filter(Boolean))].sort();
+      govSelect.innerHTML = `<option value="">كل المحافظات</option>` +
+        govs.map((g) => `<option value="${g}">${g}</option>`).join("");
+      if (govs.includes(selectedGov)) govSelect.value = selectedGov;
+
+      const areaSource = govSelect.value
+        ? invoices.filter((inv) => getGovValue(inv) === govSelect.value)
+        : invoices;
+
+      const areas = [...new Set(areaSource.map(getAreaValue).filter(Boolean))].sort();
+      areaSelect.innerHTML = `<option value="">كل المناطق</option>` +
+        areas.map((a) => `<option value="${a}">${a}</option>`).join("");
+      if (areas.includes(selectedArea)) areaSelect.value = selectedArea;
+    }
+
+    function renderTableRows(invoices, customEmptyMessage = "لا توجد فواتير معروضة حالياً.") {
+      const tbody = document.getElementById("invoices-tbody");
+      if (!tbody) return;
+
+      if (!Array.isArray(invoices) || invoices.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="empty-msg">${customEmptyMessage}</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = invoices
+        .map((inv, idx) => {
+          const id = inv.orderNumber || inv.code || inv.id || idx + 1;
+          const customer = getCustomerName(inv);
+          const phone = getCustomerPhone(inv);
+          const gov = getGovValue(inv) || "—";
+          const area = getAreaValue(inv) || "—";
+          const items = getItemsText(inv);
+          const total = getTotalValue(inv);
+          const source = inv.source || "—";
+
+          return `
+            <tr>
+              <td>${id}</td>
+              <td>${customer}</td>
+              <td>${phone}</td>
+              <td>${gov}</td>
+              <td>${area}</td>
+              <td>${items}</td>
+              <td>${total} ج.م</td>
+              <td>${source}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function getInvoiceDateKey(inv) {
+      if (!inv || typeof inv !== "object") return "";
+      const raw =
+        inv.date ||
+        inv.createdAt ||
+        inv.orderDate ||
+        inv.timestamp ||
+        inv.updatedAt ||
+        inv.details?.date ||
+        inv.orderData?.date ||
+        "";
+
+      if (!raw) return "";
+
+      let d = null;
+      if (typeof raw?.toDate === "function") {
+        d = raw.toDate();
+      } else if (typeof raw?.seconds === "number") {
+        d = new Date(raw.seconds * 1000);
+      } else if (typeof raw === "number") {
+        d = new Date(raw);
+      } else if (typeof raw === "string") {
+        const trimmed = raw.trim();
+        const isoMatch = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (isoMatch) return isoMatch[1];
+        d = new Date(trimmed);
+      } else if (raw instanceof Date) {
+        d = raw;
+      }
+
+      if (!d || Number.isNaN(d.getTime())) return "";
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function applyInvoiceFilters() {
+      const govVal = document.getElementById("filter-gov")?.value || "";
+      const areaVal = document.getElementById("filter-area")?.value || "";
+      const dateVal = document.getElementById("filter-date")?.value || "";
+
+      currentFilteredInvoices = allInvoicesData.filter((inv) => {
+        const matchGov = !govVal || getGovValue(inv) === govVal;
+        const matchArea = !areaVal || getAreaValue(inv) === areaVal;
+        const matchDate = !dateVal || getInvoiceDateKey(inv) === dateVal;
+        return matchGov && matchArea && matchDate;
+      });
+
+      renderTableRows(currentFilteredInvoices);
+    }
+
+    function exportFilteredToExcel() {
+      const list = currentFilteredInvoices;
+      if (!list || list.length === 0) {
+        alert("لا توجد فواتير مطابقة للفلتر لتصديرها.");
+        return;
+      }
+
+      if (typeof XLSX === "undefined") {
+        alert("مكتبة Excel لم تُحمّل بعد، تأكد من الاتصال بالإنترنت.");
+        return;
+      }
+
+      const rows = list.map((inv, idx) => ({
+    "العميل": inv.customerName || inv.customer?.name || inv.name || "—",
+    "المنطقة": getAreaValue(inv) || "—",
+    "العنوان": getAddressValue(inv),
+    "المنتجات": getItemsText(inv),
+    "مصاريف الشحن": getShippingFeeValue(inv),
+    "الاجمالي": getTotalValue(inv),
+    "ملاحظات": inv.notes || inv.note || inv.comment || inv.remarks || "—"
+}));
+
+
+      const ws = XLSX.utils.json_to_sheet(rows);
+const wb = XLSX.utils.book_new();
+
+ws["!views"] = [{ rightToLeft: true }];
+
+const headers = Object.keys(rows[0] || {});
+ws["!cols"] = headers.map((h, colIdx) => {
+    let maxLen = String(h).length;
+    rows.forEach((r) => {
+        const val = String(r[h] ?? "");
+        if (val.length > maxLen) maxLen = val.length;
+    });
+    return { wch: Math.min(Math.max(maxLen + 6, 14), 45) };
+});
+
+const range = XLSX.utils.decode_range(ws["!ref"] || "A1");
+for (let R = range.s.r; R <= range.e.r; ++R) {
+    for (let C = range.s.c; C <= range.e.c; ++C) {
+        const cellRef = XLSX.utils.encode_cell({ r: R, c: C });
+        if (!ws[cellRef]) continue;
+        ws[cellRef].s = {
+            alignment: {
+                horizontal: "right",
+                vertical: "center",
+                wrapText: true
+            },
+            border: {
+                top: { style: "thin", color: { rgb: "000000" } },
+                bottom: { style: "thin", color: { rgb: "000000" } },
+                left: { style: "thin", color: { rgb: "000000" } },
+                right: { style: "thin", color: { rgb: "000000" } }
+            },
+            ...(R === 0 ? {
+                font: { bold: true },
+                fill: { fgColor: { rgb: "E9ECEF" } }
+            } : {})
+        };
+    }
+}
+
+XLSX.utils.book_append_sheet(wb, ws, "الفواتير");
+
+const wbout = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+const blob = new Blob([wbout], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+});
+const url = URL.createObjectURL(blob);
+
+const a = document.createElement("a");
+a.href = url;
+a.download = "nexora-invoices.xlsx";
+a.style.display = "none";
+document.body.appendChild(a);
+a.click();
+
+setTimeout(() => {
+    URL.revokeObjectURL(url);
+    a.remove();
+}, 2000);
+
+    }
+
+                function getShippingFeeValue(inv) {
+      if (!inv || typeof inv !== "object") return "—";
+
+      const parseNum = (val) => {
+        if (val === undefined || val === null || String(val).trim() === "") return NaN;
+        const n = Number(String(val).replace(/[^\d.-]/g, ""));
+        return Number.isFinite(n) ? n : NaN;
+      };
+
+      const sources = [
+        inv.pricing,
+        inv,
+        inv.details,
+        inv.order,
+        inv.orderData,
+        inv.invoiceData,
+        inv.shippingInfo,
+        inv.deliveryInfo,
+        inv.customer
+      ].filter(Boolean);
+
+      const keys = [
+        "shippingFee",
+        "shipping",
+        "deliveryFee",
+        "shippingCost",
+        "shippingPrice",
+        "shippingAmount",
+        "shippingTotal",
+        "baseShipping",
+        "deliveryCost",
+        "deliveryCharge",
+        "shipFee",
+        "totalShipping",
+        "govShipping",
+        "governorateFee",
+        "cityFee"
+      ];
+
+      for (const src of sources) {
+        for (const key of keys) {
+          const num = parseNum(src[key]);
+          if (!Number.isNaN(num) && num > 0) {
+            return `${num} ج.م`;
+          }
+        }
+      }
+
+      // حساب الفرق لو الإجمالي ومجموع المنتجات موجودين
+      const p = inv.pricing || {};
+      const grand = parseNum(p.grandTotal ?? p.total ?? inv.total ?? inv.totalAmount ?? inv.totalPrice);
+      const itemsSub = parseNum(p.itemsTotal ?? p.subtotal ?? p.subTotal ?? p.productsTotal);
+
+      if (!Number.isNaN(grand) && !Number.isNaN(itemsSub) && grand > itemsSub) {
+        return `${grand - itemsSub} ج.م`;
+      }
+
+      return "—";
+    }
+    
+
+    function getNoteValue(inv) {
+      return String(
+        inv.notes ||
+        inv.note ||
+        inv.customerNote ||
+        inv.shippingNote ||
+        inv.remarks ||
+        "—"
+      ).trim() || "—";
+    }
+
+    function printThreePerPage() {
+      const list = currentFilteredInvoices;
+      if (!list || list.length === 0) {
+        alert("لا توجد فواتير مطابقة للفلتر للطباعة.");
+        return;
+      }
+
+      const branding = getMerchantBranding();
+      const storeTitle = branding.companyName || "AIONARCH";
+      const logoHtml = branding.companyLogo
+        ? `<img src="${branding.companyLogo}" alt="Logo" style="height:26px; width:26px; object-fit:contain; border-radius:4px; vertical-align:middle; margin-left:8px;" />`
+        : "";
+
+      const chunks = [];
+      for (let i = 0; i < list.length; i += 3) {
+        chunks.push(list.slice(i, i + 3));
+      }
+
+      const pagesHtml = chunks
+        .map((group) => {
+          const cardsHtml = group
+            .map((inv, idx) => {
+              const id = inv.orderNumber || inv.code || inv.id || idx + 1;
+              const customer = getCustomerName(inv);
+              const phone = getCustomerPhone(inv);
+              const gov = getGovValue(inv) || "—";
+              const area = getAreaValue(inv) || "—";
+              const address = getAddressValue(inv);
+              const items = getItemsText(inv);
+              const shipping = getShippingFeeValue(inv);
+              const note = getNoteValue(inv);
+              const total = getTotalValue(inv);
+
+              return `
+                <div class="inv-card">
+                  <div class="inv-top-bar">
+                    <div class="inv-company">${logoHtml}<span>${storeTitle}</span></div>
+                    <div class="inv-num-box">فاتورة #${id}</div>
+                  </div>
+
+                  <table class="inv-boxes">
+                    <tr>
+                      <td class="box-cell"><span class="lbl">العميل:</span> <span class="val">${customer}</span></td>
+                      <td class="box-cell"><span class="lbl">الهاتف:</span> <span class="val">${phone}</span></td>
+                    </tr>
+                    <tr>
+                      <td class="box-cell"><span class="lbl">المحافظة:</span> <span class="val">${gov}</span></td>
+                      <td class="box-cell"><span class="lbl">المنطقة:</span> <span class="val">${area}</span></td>
+                    </tr>
+                    <tr>
+                      <td class="box-cell" colspan="2"><span class="lbl">العنوان:</span> <span class="val">${address}</span></td>
+                    </tr>
+                    <tr>
+                      <td class="box-cell" colspan="2"><span class="lbl">المنتجات:</span> <span class="val">${items}</span></td>
+                    </tr>
+                    <tr>
+                      <td class="box-cell"><span class="lbl">مصاريف الشحن:</span> <span class="val">${shipping}</span></td>
+                      <td class="box-cell total-cell"><span class="lbl">الإجمالي:</span> <span class="val">${total} ج.م</span></td>
+                    </tr>
+                    <tr>
+                      <td class="box-cell" colspan="2"><span class="lbl">ملاحظة:</span> <span class="val">${note}</span></td>
+                    </tr>
+                  </table>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `<div class="print-page">${cardsHtml}</div>`;
+        })
+        .join("");
+
+      const printWin = window.open("", "_blank");
+      if (!printWin) {
+        alert("يرجى السماح بفتح النوافذ المنبثقة للطباعة.");
+        return;
+      }
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>طباعة الفواتير - 3 في الصفحة</title>
+          <style>
+            @page { size: A4 portrait; margin: 6mm; }
+            * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+            body { background: #fff; color: #111; }
+            .print-page {
+              page-break-after: always;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              height: 283mm;
+              gap: 2.5mm;
+            }
+            .print-page:last-child { page-break-after: auto; }
+            .inv-card {
+              border: 1.5px solid #111;
+              border-radius: 6px;
+              padding: 5px 8px;
+              height: 92mm;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            }
+            .inv-top-bar {
+              position: relative;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-bottom: 1.5px solid #111;
+              padding-bottom: 3px;
+              min-height: 30px;
+            }
+            .inv-company {
+              font-size: 25px;
+              font-weight: 800;
+              text-align: center;
+              color: #000;
+              line-height: 1.1;
+            }
+            .inv-num-box {
+              position: absolute;
+              left: 0;
+              top: 2px;
+              font-size: 10.5px;
+              font-weight: 700;
+              border: 1px solid #333;
+              padding: 2px 6px;
+              border-radius: 4px;
+            }
+            .inv-boxes {
+              width: 100%;
+              border-collapse: collapse;
+              margin-top: 3px;
+              flex: 1;
+            }
+            .box-cell {
+              border: 1px solid #444;
+              padding: 2px 6px;
+              font-size: 11px;
+              vertical-align: middle;
+            }
+            .lbl {
+              font-weight: 700;
+              color: #222;
+            }
+            .val {
+              font-weight: 600;
+              color: #000;
+            }
+            .total-cell {
+              background: #f3f4f6;
+              font-size: 12px;
+              font-weight: 800;
+            }
+          </style>
+        </head>
+        <body>
+          ${pagesHtml}
+          <script>
+            window.onload = function() {
+              window.print();
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+
+
+    document.getElementById("filter-gov")?.addEventListener("change", () => {
+      populateFilters(allInvoicesData);
+      applyInvoiceFilters();
+    });
+
+    document.getElementById("filter-area")?.addEventListener("change", applyInvoiceFilters);
+    document.getElementById("filter-date")?.addEventListener("change", applyInvoiceFilters);
+    document.getElementById("clear-date-btn")?.addEventListener("click", () => {
+      const dateEl = document.getElementById("filter-date");
+      if (dateEl) dateEl.value = "";
+      applyInvoiceFilters();
+    });
+    document.getElementById("export-excel-btn")?.addEventListener("click", exportFilteredToExcel);
+    document.getElementById("print-pdf-btn")?.addEventListener("click", printThreePerPage);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "index.html";
+        return;
+      }
+      await loadMerchantProfileFromFirestore(user.uid);
+      allInvoicesData = await fetchOrdersForMerchant(user.uid);
+      currentFilteredInvoices = [...allInvoicesData];
+      populateFilters(allInvoicesData);
+      renderTableRows(currentFilteredInvoices);
+    });
+  </script>
+</body>
+</html>
