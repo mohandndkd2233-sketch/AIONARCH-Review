@@ -1,0 +1,140 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isActiveAccount() {
+      return isSignedIn()
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.status == "active";
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn()
+        && request.auth.uid == userId;
+
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "pending"
+        && request.resource.data.keys().hasAll([
+          "uid", "name", "email", "status", "createdAt", "activatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "uid", "name", "email", "status", "createdAt", "activatedAt"
+        ]);
+
+      allow update, delete: if false;
+    }
+
+    match /merchants/{userId} {
+      allow read: if isActiveAccount()
+        && request.auth.uid == userId;
+
+      allow create: if isActiveAccount()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll([
+          "ownerName", "phone", "storeName", "email", "updatedAt"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "ownerName", "phone", "storeName", "email", "updatedAt"
+        ])
+        && request.resource.data.ownerName is string
+        && request.resource.data.phone is string
+        && request.resource.data.storeName is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.updatedAt is timestamp;
+
+      allow update: if isActiveAccount()
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          "ownerName", "phone", "storeName", "email", "updatedAt"
+        ])
+        && request.resource.data.ownerName is string
+        && request.resource.data.phone is string
+        && request.resource.data.storeName is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.updatedAt is timestamp;
+
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow create: if isActiveAccount()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow read, delete: if isActiveAccount()
+        && resource.data.userId == request.auth.uid;
+
+      allow update: if isActiveAccount()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /invoices/{invoiceId} {
+      allow create: if isActiveAccount()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.orderId is string;
+
+      allow read, delete: if isActiveAccount()
+        && resource.data.userId == request.auth.uid;
+
+      allow update: if isActiveAccount()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && (
+          request.resource.data.orderId == resource.data.orderId
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "status", "updatedAt"
+          ])
+        );
+    }
+
+    match /assistantActionLogs/{logId} {
+      allow create: if isActiveAccount()
+        && request.resource.data.userId == request.auth.uid;
+      allow read: if isActiveAccount()
+        && resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /products/{productId} {
+      allow create: if isActiveAccount()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow read: if isActiveAccount()
+        && resource.data.userId == request.auth.uid;
+
+      allow update: if isActiveAccount()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+
+      allow delete: if isActiveAccount()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    match /expenses/{expenseId} {
+      allow create: if isActiveAccount()
+        && request.resource.data.userId == request.auth.uid;
+
+      allow read, delete: if isActiveAccount()
+        && resource.data.userId == request.auth.uid;
+
+      allow update: if isActiveAccount()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
