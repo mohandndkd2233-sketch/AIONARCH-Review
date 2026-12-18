@@ -1,0 +1,214 @@
+/* =====================================
+   NEXORA CUSTOMER LINKS
+===================================== */
+
+.customer-links-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #fff;
+}
+
+/* MAIN CARDS */
+
+.customer-link-card {
+    width: 100%;
+    padding: 22px;
+    background: linear-gradient(145deg, #101a2e, #0a1222);
+    border: 1px solid rgba(233, 174, 54, 0.25);
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+/* CARD HEADER */
+
+.customer-link-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.customer-link-header > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.customer-link-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+}
+
+.customer-link-header > div span {
+    font-size: 23px;
+}
+
+.customer-link-status {
+    color: #e9ae36;
+    font-size: 12px;
+}
+
+/* LINK INPUT */
+
+.customer-link-input-group {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.customer-link-input-group input,
+.customer-link-form input,
+.customer-link-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    background: #070d1b;
+    border: 1px solid #26334b;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.customer-link-input-group input:focus,
+.customer-link-form input:focus,
+.customer-link-form textarea:focus {
+    border-color: #e9ae36;
+}
+
+/* BUTTONS */
+
+.customer-link-input-group button,
+.customer-link-open-button,
+.customer-link-form button {
+    padding: 12px 20px;
+    border: 1px solid #e9ae36;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e9ae36, #bd861b);
+    color: #070d1b;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.customer-link-open-button {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(135deg, #172033, #070d1b);
+    color: #e9ae36;
+}
+
+/* STATISTICS */
+
+.customer-link-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.customer-link-stats .stat-card {
+    min-width: 0;
+    padding: 20px;
+    background: #101a2e;
+    border: 1px solid rgba(233, 174, 54, 0.2);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.customer-link-stats .stat-card span {
+    display: block;
+    color: #aab4c5;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.customer-link-stats .stat-card strong {
+    color: #e9ae36;
+    font-size: 25px;
+}
+
+/* STORE SETTINGS */
+
+.customer-link-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.customer-link-form label {
+    color: #e9ae36;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.customer-link-form textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.customer-link-form button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .customer-link-card {
+        padding: 15px;
+    }
+
+    .customer-link-input-group {
+        flex-direction: column;
+    }
+
+    .customer-link-input-group button {
+        width: 100%;
+    }
+
+    .customer-link-stats {
+        gap: 10px;
+    }
+
+    .customer-link-stats .stat-card {
+        padding: 14px;
+    }
+
+    .customer-link-stats .stat-card strong {
+        font-size: 21px;
+    }
+
+}
+
+/* AIONARCH customer-links responsive alignment and safe text sizing */
+.customer-links-page,
+.customer-links-page * { min-width: 0; }
+.customer-links-page { overflow-wrap: anywhere; }
+.customer-link-header h3 { line-height: 1.45; overflow-wrap: anywhere; }
+.customer-link-input-group input {
+  direction: ltr;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.customer-link-card { max-width: 100%; }
+@media (max-width: 600px) {
+  .customer-links-page { gap: 14px; }
+  .customer-link-card { padding: 14px 12px; border-radius: 15px; }
+  .customer-link-header { align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+  .customer-link-header h3 { font-size: 16px; }
+  .customer-link-header > div { min-width: 0; }
+  .customer-link-input-group { min-width: 0; }
+  .customer-link-input-group input { font-size: 13px; padding: 12px 10px; }
+  .customer-link-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .customer-link-stats .stat-card { padding: 12px 10px; }
+  .customer-link-stats .stat-card span { font-size: 11px; line-height: 1.5; }
+  .customer-link-stats .stat-card strong { font-size: 20px; }
+}
