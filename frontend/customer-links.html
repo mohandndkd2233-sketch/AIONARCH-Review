@@ -1,0 +1,198 @@
+
+<div class="customer-links-page" dir="rtl">
+
+    <div class="section-heading">
+        <div>
+            <h3>روابط العملاء</h3>
+            <p>أنشئ رابطًا خاصًا بمتجرك ليستقبل العملاء طلباتهم بسهولة</p>
+        </div>
+    </div>
+
+    <div class="customer-link-card">
+        <div class="customer-link-header">
+            <div>
+                <span>🔗</span>
+                <h3>رابط متجرك</h3>
+            </div>
+            <span class="customer-link-status" id="customerLinkStatus">
+                جاري التجهيز
+            </span>
+        </div>
+
+        <div class="customer-link-input-group">
+            <input type="text" id="customerOrderLinkInput"
+                readonly placeholder="سيظهر رابط متجرك هنا">
+            <button type="button" id="copyCustomerLinkBtn">نسخ الرابط</button>
+        </div>
+
+        <button type="button" id="openCustomerLinkBtn"
+            class="customer-link-open-button">
+            فتح متجر العملاء
+        </button>
+    </div>
+
+    <div class="customer-link-stats">
+        <article class="stat-card">
+            <span>زيارات المتجر</span>
+            <strong id="customerLinkVisits">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>الطلبات المستلمة</span>
+            <strong id="customerLinkOrders">0</strong>
+        </article>
+    </div>
+
+    <div class="customer-link-card">
+        <div class="section-heading">
+            <div>
+                <h3>إعدادات المتجر</h3>
+                <p>تحكم في المعلومات التي تظهر للعملاء</p>
+            </div>
+        </div>
+
+        <div class="customer-link-form">
+            <label for="customerStoreName">اسم المتجر</label>
+            <input type="text" id="customerStoreName"
+                placeholder="اكتب اسم متجرك">
+
+            <label for="customerStoreWelcome">رسالة الترحيب</label>
+            <textarea id="customerStoreWelcome"
+                placeholder="اكتب رسالة ترحيب لعملائك"
+                rows="3"></textarea>
+
+            <label for="customerStoreCover">صورة غلاف المتجر</label>
+            <input type="file" id="customerStoreCover" accept="image/*">
+            <small>اختر صورة عريضة للظهور أسفل اسم المتجر ورسالة الترحيب. الحد الأقصى 8 ميجابايت.</small>
+            <img id="customerStoreCoverPreview" alt="معاينة غلاف المتجر" style="display:none;max-width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:8px">
+        </div>
+    </div>
+
+    <!-- SHIPPING SETTINGS -->
+    <div class="customer-link-card">
+        <div class="section-heading">
+            <div>
+                <h3>أسعار الشحن حسب المحافظة</h3>
+                <p>حدد تكلفة توصيل الطلب لكل محافظة</p>
+            </div>
+        </div>
+
+        <div id="customerShippingRates" class="customer-link-form">
+
+            <label>القاهرة</label>
+            <input type="number" min="0" step="1"
+                data-governorate="القاهرة" placeholder="سعر الشحن">
+
+            <label>الجيزة</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الجيزة" placeholder="سعر الشحن">
+
+            <label>الإسكندرية</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الإسكندرية" placeholder="سعر الشحن">
+
+            <label>القليوبية</label>
+            <input type="number" min="0" step="1"
+                data-governorate="القليوبية" placeholder="سعر الشحن">
+
+            <label>الشرقية</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الشرقية" placeholder="سعر الشحن">
+
+            <label>الدقهلية</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الدقهلية" placeholder="سعر الشحن">
+
+            <label>الغربية</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الغربية" placeholder="سعر الشحن">
+
+            <label>المنوفية</label>
+            <input type="number" min="0" step="1"
+                data-governorate="المنوفية" placeholder="سعر الشحن">
+
+            <label>البحيرة</label>
+            <input type="number" min="0" step="1"
+                data-governorate="البحيرة" placeholder="سعر الشحن">
+
+            <label>كفر الشيخ</label>
+            <input type="number" min="0" step="1"
+                data-governorate="كفر الشيخ" placeholder="سعر الشحن">
+
+            <label>دمياط</label>
+            <input type="number" min="0" step="1"
+                data-governorate="دمياط" placeholder="سعر الشحن">
+
+            <label>بورسعيد</label>
+            <input type="number" min="0" step="1"
+                data-governorate="بورسعيد" placeholder="سعر الشحن">
+
+            <label>الإسماعيلية</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الإسماعيلية" placeholder="سعر الشحن">
+
+            <label>السويس</label>
+            <input type="number" min="0" step="1"
+                data-governorate="السويس" placeholder="سعر الشحن">
+
+            <label>شمال سيناء</label>
+            <input type="number" min="0" step="1"
+                data-governorate="شمال سيناء" placeholder="سعر الشحن">
+
+            <label>جنوب سيناء</label>
+            <input type="number" min="0" step="1"
+                data-governorate="جنوب سيناء" placeholder="سعر الشحن">
+
+            <label>بني سويف</label>
+            <input type="number" min="0" step="1"
+                data-governorate="بني سويف" placeholder="سعر الشحن">
+
+            <label>الفيوم</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الفيوم" placeholder="سعر الشحن">
+
+            <label>المنيا</label>
+            <input type="number" min="0" step="1"
+                data-governorate="المنيا" placeholder="سعر الشحن">
+
+            <label>أسيوط</label>
+            <input type="number" min="0" step="1"
+                data-governorate="أسيوط" placeholder="سعر الشحن">
+
+            <label>سوهاج</label>
+            <input type="number" min="0" step="1"
+                data-governorate="سوهاج" placeholder="سعر الشحن">
+
+            <label>قنا</label>
+            <input type="number" min="0" step="1"
+                data-governorate="قنا" placeholder="سعر الشحن">
+
+            <label>الأقصر</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الأقصر" placeholder="سعر الشحن">
+
+            <label>أسوان</label>
+            <input type="number" min="0" step="1"
+                data-governorate="أسوان" placeholder="سعر الشحن">
+
+            <label>البحر الأحمر</label>
+            <input type="number" min="0" step="1"
+                data-governorate="البحر الأحمر" placeholder="سعر الشحن">
+
+            <label>الوادي الجديد</label>
+            <input type="number" min="0" step="1"
+                data-governorate="الوادي الجديد" placeholder="سعر الشحن">
+
+            <label>مطروح</label>
+            <input type="number" min="0" step="1"
+                data-governorate="مطروح" placeholder="سعر الشحن">
+
+        </div>
+    </div>
+
+    <div class="customer-link-card">
+        <button type="button" id="saveCustomerStoreSettings">
+            حفظ الإعدادات
+        </button>
+    </div>
+
+</div>
