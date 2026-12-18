@@ -294,3 +294,56 @@ Failure causes are **not yet confirmed** because the associated job logs were un
 ## 8. Change policy
 
 No source code was modified by this audit. The items above are findings and a proposed remediation backlog, not completed fixes. Apply changes on the original source branches in small, tested commits; do not edit the review snapshot as if it were the production source.
+
+
+---
+
+## 9. Supplemental findings — owner, Firestore, invoices, storefront and media
+
+### P2 — Firestore rules do not constrain critical order/product field changes
+
+**Evidence:** `frontend/firestore.rules` allows an active merchant to update any field on an order, product, or expense as long as the existing and resulting `userId` remain the authenticated UID. Invoice updates have more restrictive field handling.
+
+**Impact:** Tenant ownership is enforced, but malformed or compromised clients can write unexpected fields, arbitrary order status values, or invalid stock/price shapes into their own records. This is a data-integrity concern, not evidence of cross-merchant access.
+
+**Required change:** Add field allowlists, types, numeric bounds, and canonical status validation; add Firestore Rules emulator tests. Keep stock-changing operations server-transactional.
+
+### P2 — Legacy client-side bulk invoice status updater remains exposed
+
+**Evidence:** `frontend/invoices.js` exposes `updateInvoicesStatusByAssistant` as `window.NEXORA_INVOICES.updateStatusByAssistant`. It writes through client Firestore batches and `assistantActionLogs`, while V3 uses the Store API audited route.
+
+**Impact:** Two available assistant mutation paths have different filters, audit schemas, and verification behavior.
+
+**Required change:** Search all callers; migrate any remaining caller to Store API, then remove the legacy public method and add a test ensuring assistant-originated status changes use the server route.
+
+### P2 — Owner dashboard silently caps accounts at 100
+
+**Evidence:** Store API `listOwnerAccounts` queries `users` with `limit: 100`; the owner UI has no pagination or next-page control.
+
+**Impact:** After 100 accounts, visible records and totals can omit accounts without warning.
+
+**Required change:** Add cursor pagination and a true total count; test with more than 100 accounts.
+
+### P2 — Image Worker is outside the 111-file audit snapshot
+
+**Evidence:** Product image uploads use the separate `nexora-image-service` Worker, with an 8 MB client-side limit and Firebase token. Its server implementation is not present in this review snapshot. The frontend limit is not a security boundary.
+
+**Impact:** Server-side token validation, active-account checks, product ownership, file size/type enforcement, safe image decoding, quotas, and delete ownership remain unverified.
+
+**Required change:** Add the image Worker source to the audit scope; verify all the controls above and test unauthorized upload/delete and oversized/non-image payloads.
+
+### P3 — Store API CORS is globally permissive
+
+**Evidence:** Store API `corsHeaders` sets `Access-Control-Allow-Origin: *` for Worker responses, including authenticated endpoints.
+
+**Impact:** This is not proof of authentication bypass because protected routes still require a Firebase bearer token, but the browser origin policy is broader than necessary.
+
+**Required change:** Use an explicit allowlist for authenticated merchant/owner routes, while retaining intentionally public storefront endpoints; test preflight and allowed/disallowed origins. CORS is not an authorization control.
+
+### Positive storefront finding
+
+The reviewed customer cart sends product IDs, quantities, color, and size, not client-calculated prices as authoritative values. Store API source validates product availability/ownership, variants, shipping configuration, and performs inventory/order writes transactionally. Preserve this server-side validation and add concurrent-stock, duplicate-submit, invalid-variant, inactive-product, shipping-change, and rollback tests.
+
+## 10. Updated review boundary
+
+The 111-file snapshot does not include the separate `nexora-image-service` source. No live Firebase Rules Emulator run, live Cloudflare runtime inspection, or end-to-end production transaction was performed. Current status is **source-reviewed with outstanding integration/security verification**, not fully security-audited or production-certified.
