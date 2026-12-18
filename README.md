@@ -1,22 +1,21 @@
-# AIONARCH — Consolidated Review Snapshot
+# AIONARCH Review — Staging Repository
 
-This repository is a review-only source snapshot assembled from three private project repositories.
+**Status: NOT READY FOR PUBLIC SHARING.**
 
-## Layout
-- `frontend/`: AIONARCH web application, branch `feat/aionarch-assistant-v3-ui-20261218`
-- `ai-worker/`: AI Engine, branch `feat/aionarch-assistant-v3-foundation-20261218`
-- `store-api/`: Store API, branch `main`
+This repository currently contains only this staging README. The three source projects have NOT been copied here yet.
 
-## Review notes
-- Snapshot only: not merged into source repositories and not deployed.
-- Frontend V3 expects `window.AIONARCH_ASSISTANT_API_BASE`; this review copy does not supply deployment secrets.
-- Assistant V3 is plan-only (`writesEnabled: false)); it does not execute business changes.
-- Frontend branch GitHub Actions validation failure remains unresolved.
-- Firebase client config values are redacted in this review copy; this is not a runnable deployment package.
-- Git history, deployment secrets, environment files, and repository settings are not copied.
-- Please review findings before any production deployment.
+## Intended source snapshot
+- Frontend: `mohandndkd2233-sketch/NEXORA-`, branch `feat/aionarch-assistant-v3-ui-20261218`
+- AI Engine: `mohandndkd2233-sketch/nexora-ai`, branch `feat/aionarch-assistant-v3-foundation-20261218`
+- Store API: `mohandndkd2233-sketch/nexora-store-api`, branch `main`
 
-## Source refs
-- Frontend: `mohandndkd2233-sketch/NEXORA-@` `a6a7f9845d03dd3aab14cdd7ca21252e529198f4`
-- AI Worker: `mohandndkd2233-sketch/nexora-ai@` `73aa9a2767196668174885c21a5f4e07fb124af4`
-- Store API: `mohandndkd2233-sketch/nexora-store-api@` `d2d5e8554ac218a115f5d37efa73bfc6a00e2377`
+## Why this repository is still private
+The automated export attempt failed before producing any archive. No source code was copied. Do not change this repository to Public or send it for code review yet.
+
+## Security
+A Firebase client configuration value was found in the frontend source. Although Firebase web config is not equivalent to a server secret, it should be reviewed with Firebase API-key restrictions and Firestore/Storage security rules before any public release. No credentials or deployment secrets are intentionally copied here.
+
+## Known integration notes
+- Assistant V3 is plan-only (`writesEnabled: false`).
+- Frontend V3 expects `window.AIONARCH_ASSISTANT_API_BASE` to be configured.
+- Frontend branch CI validation was failing at the time this staging repository was prepared.
