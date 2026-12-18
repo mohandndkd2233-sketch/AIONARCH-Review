@@ -572,3 +572,15 @@ The user requested that remediation begin. Three isolated draft pull requests we
 
 ### Current status
 Changes are committed to isolated branches and draft PRs only. Production Frontend, Store API, AI Engine, and Firestore Rules remain unchanged.
+
+
+### CI follow-up correction — all three remediation PRs
+
+After the first report update, the Firestore Rules PR #71 also completed with failed workflow attempts. The latest available job metadata for:
+- Frontend PR #70,
+- Store API PR #13,
+- Firestore Rules PR #71,
+
+shows failed jobs with an empty `steps` array. The job log endpoint still returns `BlobNotFound`. This means the runner did not expose any executed step results; it is not evidence that the new code or tests themselves failed. The exact runner/setup cause remains unknown.
+
+The PRs remain draft and unmerged. No production code or Firestore Rules have been deployed. Resume validation when GitHub Actions provides job steps/logs or when an authorized local Node/Firestore Emulator test environment is available.
