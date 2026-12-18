@@ -1,0 +1,20 @@
+/* AIONARCH Assistant V3 — isolated conversational panel */
+.nx-assistant-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
+.nx-assistant-chat{background:linear-gradient(145deg,#101b30,#0b1425);border:1px solid rgba(111,157,190,.2);border-radius:20px;padding:18px;min-height:360px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 42px rgba(0,0,0,.16)}
+.nx-assistant-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nx-assistant-state{font-size:12px;color:#a9c4d8;display:inline-flex;align-items:center;gap:7px}
+.nx-assistant-state:before{content:"";width:8px;height:8px;border-radius:50%;background:#e9ae36;box-shadow:0 0 12px rgba(233,174,54,.4)}
+.nx-assistant-state.is-ready:before{background:#36c99a;box-shadow:0 0 12px rgba(54,201,154,.4)}
+.nx-assistant-intro{color:#aabbd0;font-size:13px;line-height:1.8;margin:0}
+.nx-assistant-messages{display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:430px;overflow:auto;padding:4px}
+.nx-assistant-message{max-width:min(92%,680px);padding:12px 14px;border-radius:15px;font-size:14px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.nx-assistant-message.assistant{align-self:flex-start;background:#172943;border:1px solid rgba(91,158,194,.18);color:#e7f1fa;border-bottom-right-radius:5px}
+.nx-assistant-message.user{align-self:flex-end;background:rgba(233,174,54,.12);border:1px solid rgba(233,174,54,.25);color:#fff1d0;border-bottom-left-radius:5px}
+.nx-assistant-composer{display:flex;gap:9px;align-items:stretch}
+.nx-assistant-composer textarea{flex:1;min-height:54px;max-height:130px;resize:vertical;background:#080f1d;border:1px solid rgba(120,158,190,.25);border-radius:13px;color:#fff;padding:13px;font:inherit}
+.nx-assistant-composer button{min-width:92px;border:0;border-radius:13px;background:#e9ae36;color:#17120a;font-weight:800;padding:0 18px;cursor:pointer}
+.nx-assistant-composer button:disabled{opacity:.45;cursor:not-allowed}
+.nx-assistant-examples{display:flex;gap:8px;flex-wrap:wrap}
+.nx-assistant-example{border:1px solid rgba(116,160,190,.22);background:rgba(255,255,255,.035);color:#c5d5e4;border-radius:999px;padding:7px 11px;font-size:12px;cursor:pointer}
+.nx-assistant-plan{border:1px solid rgba(54,201,154,.2);background:rgba(54,201,154,.06);padding:11px 13px;border-radius:12px;color:#c8e9dd;font-size:12px;line-height:1.8}
+@media(max-width:600px){.nx-assistant-chat{padding:13px;border-radius:16px}.nx-assistant-composer{flex-direction:column}.nx-assistant-composer button{min-height:46px}.nx-assistant-message{max-width:98%}}
