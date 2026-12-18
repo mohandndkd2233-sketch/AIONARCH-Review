@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d1b">
+<title>AIONARCH | OWNER CONTROL</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><span class="logo"><svg class="aionarch-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/><ellipse cx="32" cy="32" rx="29" ry="10" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-34 32 32)"/><path d="M32 12 48 49H16L32 12Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="m24 38 8-17 8 17m-12-6h8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="53" cy="17" r="2.8" fill="currentColor"/></svg></span><div><b>AIONARCH <i>OWNER</i></b><small>مركز إدارة مالك النظام</small></div></div><button id="logout" class="ghost" hidden>تسجيل الخروج</button></header>
+<section id="loginPanel" class="login card">
+<div class="spark">✦</div><p class="eyebrow">OWNER ACCESS ONLY</p><h1>أهلاً بعودتك</h1><p class="muted">سجّل الدخول بحساب المالك للوصول إلى إدارة AIONARCH.</p>
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" value="riifabrizio106@gmail.com" readonly>
+<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+<button id="login" class="primary">دخول آمن</button><p id="loginMessage" class="message" role="status"></p>
+</section>
+<section id="dashboard" hidden>
+<div class="welcome"><div><p class="eyebrow">CONTROL CENTER</p><h1>إدارة AIONARCH</h1><p class="muted">كل حسابات التجار في مكان واحد.</p></div><div class="owner-chip">✦ المالك</div></div>
+<div class="stats">
+<article class="card"><small>إجمالي التجار</small><strong id="totalCount">—</strong></article>
+<article class="card"><small>طلبات تنتظر الموافقة</small><strong id="pendingCount">—</strong></article>
+<article class="card"><small>حسابات نشطة</small><strong id="activeCount">—</strong></article>
+</div>
+<section class="card support-admin" id="egyptLocationsAdmin">
+<div class="section-title"><div><h2>قاعدة العناوين المصرية</h2><p class="muted">تحميل مرجع المحافظات والمدن والمراكز والقرى إلى Firebase ليستخدمه محلل واتساب.</p></div></div>
+<p class="muted">27 محافظة · 259 مدينة · 418 مركزًا وقسمًا · 5,773 منطقة وقرية. مصدر البيانات مفتوح وغير حكومي؛ المطابقة مرجعية وليست إثباتًا رسميًا للعنوان.</p>
+<button id="seedEgyptLocations" class="primary">استيراد قاعدة العناوين إلى Firebase</button>
+<p id="seedEgyptStatus" class="message" role="status"></p>
+</section>
+<section class="card accounts">
+<div class="section-title"><div><h2>حسابات التجار</h2><p class="muted">راجع الحساب ثم اختر الإجراء المناسب.</p></div><button id="refresh" class="ghost">تحديث ↻</button></div>
+<div id="loading" class="empty">جارٍ تحميل الحسابات...</div>
+<div id="accountList"></div>
+</section>
+
+<section class="card support-admin">
+<div class="section-title"><div><h2>مركز الدعم الفني</h2><p class="muted">راجع تذاكر التجار، حدّث حالتها، وأرسل الرد من لوحة المالك.</p></div><button id="refreshSupport" class="ghost">تحديث الدعم ↻</button></div>
+<div class="support-admin-grid">
+<div><h3>تذاكر الدعم</h3><div id="supportTicketList" class="support-admin-list"><p class="empty">جارٍ تحميل التذاكر...</p></div></div>
+<div><h3>تقييمات التجار</h3><div id="supportFeedbackList" class="support-admin-list"><p class="empty">جارٍ تحميل التقييمات...</p></div></div>
+</div>
+</section>
+<p class="footnote">كل تغيير إداري يتم التحقق منه على الخادم وتسجيله في سجل الإدارة.</p>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="./app.js?v=20261215-1"></script>
+</body></html>
