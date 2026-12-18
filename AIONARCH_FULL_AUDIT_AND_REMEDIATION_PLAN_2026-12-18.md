@@ -505,3 +505,30 @@ Retried the failed validation jobs without changing source code:
 - The GitHub connector returned job metadata but its job-log download endpoint returned `BlobNotFound` for both retries. The failing step and error text remain unavailable through this connection.
 
 This confirms the failures are reproducible on retry, but does not identify their cause. Do not deploy either branch as "CI green" until the actual GitHub Actions step output is inspected and the failing checks pass.
+
+
+---
+
+## 14. Read-only production reachability check — 2026-12-18
+
+A read-only fetch was performed against the public Pages URL and known Worker roots. No login, data mutation, upload, or production write was attempted.
+
+### Results
+- Public Pages URL `https://nexora-7pe.pages.dev/` responded and exposed the AIONARCH-branded page content. The extracted unauthenticated page showed zero order/customer counts; this is not evidence of a data-loss issue because no merchant session was used.
+- Known Store API root `https://nexora-store-api.am9227862.workers.dev/` responded with service `NEXORA STORE API`, version `2.5.4`, status `online`.
+- AI Engine root returned HTTP 405 to a GET request. This confirms the host responded but does not establish a health failure; its root may require POST or a specific route.
+- Image service root returned HTTP 405 to a GET request. This confirms the host responded but does not test upload behavior.
+- A guessed Assistant V3 `/health` hostname returned 404. This hostname was not verified from Cloudflare, so the result is not treated as proof that the Worker is absent or broken. The actual deployed URL still needs to be read from Cloudflare Worker details or deployment output.
+
+### Required live checks still outstanding
+- Authenticate with a dedicated test merchant and verify active/pending/suspended account flows.
+- Run owner account approval and suspension against a test account.
+- Test customer storefront checkout, stock decrement, duplicate-submit handling, and rollback using disposable test products.
+- Test invoice create/update/print/export and cloud-sync recovery.
+- Test WhatsApp extraction and review flow end-to-end without approving real customer orders.
+- Test CORS preflight from the actual production and preview origins.
+- Test image upload with valid/invalid size and MIME types, and inspect the image service's own code and bindings.
+- Run Firestore Rules Emulator tests and a backup/restore drill in a non-production project.
+
+### Review boundary
+The public reachability check is not an end-to-end production certification. No private dashboard was accessed, no test account was used, and no write operation was performed.
