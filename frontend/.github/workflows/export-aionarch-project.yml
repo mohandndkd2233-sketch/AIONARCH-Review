@@ -1,0 +1,26 @@
+name: Export AIONARCH Project ZIP
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full project
+        uses: actions/checkout@v4
+      - name: Package tracked project files
+        run: git archive --format=zip --output=AIONARCH-full-project.zip HEAD
+      - name: Upload complete project archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIONARCH-full-project
+          path: AIONARCH-full-project.zip
+          if-no-files-found: error
+          retention-days: 7
