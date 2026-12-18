@@ -493,3 +493,15 @@ Review Firebase Authentication password policy and enable an appropriate minimum
 ### Review boundary update
 
 These findings come from source inspection of the current original branches. No Firestore Rules Emulator suite, live registration failure simulation, browser end-to-end suite, or production CORS test was run in this pass. Findings are source-level risks and should be validated in a safe preview/test project before production rule changes.
+
+
+---
+
+## 13. CI retry result — 2026-12-18
+
+Retried the failed validation jobs without changing source code:
+- Frontend validation retry: failed again on the reviewed frontend feature branch.
+- Store API validation retry: failed again on the current `main` branch.
+- The GitHub connector returned job metadata but its job-log download endpoint returned `BlobNotFound` for both retries. The failing step and error text remain unavailable through this connection.
+
+This confirms the failures are reproducible on retry, but does not identify their cause. Do not deploy either branch as "CI green" until the actual GitHub Actions step output is inspected and the failing checks pass.
