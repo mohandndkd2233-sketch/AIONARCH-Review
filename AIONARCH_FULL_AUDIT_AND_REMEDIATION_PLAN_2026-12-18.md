@@ -532,3 +532,43 @@ A read-only fetch was performed against the public Pages URL and known Worker ro
 
 ### Review boundary
 The public reachability check is not an end-to-end production certification. No private dashboard was accessed, no test account was used, and no write operation was performed.
+
+
+---
+
+## 15. First remediation changes prepared — 2026-12-18
+
+The user requested that remediation begin. Three isolated draft pull requests were created against the original source repositories. No source change was made to the review snapshot, and no PR was merged or deployed.
+
+### Frontend Assistant V3 — PR #70
+- Branch: `fix/assistant-v3-date-filter-guard-20261218`
+- URL: https://github.com/mohandndkd2233-sketch/NEXORA-/pull/70
+- Commits: `b91b420afcd8cc4ad6b44f839a909ec15bf07616`, `3e3c077495c9f3de2798cc7c2d66f8af6f4de94c`
+- Change: if the planner response contains a date-period filter, the frontend refuses to call the Store API status-update endpoint and explains that the filter is not supported. It also clarifies the assistant greeting to accurately describe its supported status-update behavior.
+- Regression test added in `tests/assistant-v3-ui.test.mjs`.
+- Reason: prevents a today/yesterday constraint from being silently discarded by the current API request contract.
+
+### Store API — PR #13
+- Branch: `fix/smart-actions-customer-identity-guard-20261218`
+- URL: https://github.com/mohandndkd2233-sketch/nexora-store-api/pull/13
+- Commits: `d4a63f6eb6bb2df99b841a4357d4e57eb4e15cb2`, `e7e882b0c61104af58c72b753f4bee0584dbcf03`
+- Change: multi-record customer-name matches now require every matched record to contain a stable customer identity, and all identities must resolve to the same customer. Missing identities no longer get filtered out before the ambiguity check.
+- Regression assertion added in `tests/assistant-v2.routes.test.mjs`.
+
+### Firestore Rules — PR #71
+- Branch: `fix/firestore-invoice-update-allowlist-20261218`
+- URL: https://github.com/mohandndkd2233-sketch/NEXORA-/pull/71
+- Commits: `4e415ea1f7902c5ef6294e32e8174205cd071bc5`, `0c7a88f8b07be8cafcbf8e83e92c4dfc3a5666ca`
+- Change: invoice updates now require `orderId` to remain unchanged and restrict changed fields to `status` and `updatedAt`. The permissive OR branch was removed.
+- Compatibility inspection: reviewed invoice client updates change only status and updatedAt; invoice creation remains on the existing create rule.
+- Static regression test added at `tests/firestore-rules.test.mjs`.
+- Safety boundary: the rule has not been published. Firestore Rules Emulator tests and preview-project compatibility tests remain required before production publication.
+
+### CI status after PR creation
+- Frontend PR #70: the validation workflow failed before executing any step; GitHub job metadata reports an empty steps list and the log download is unavailable.
+- Store API PR #13: all observed validation workflows failed before executing any step; job metadata reports an empty steps list and the log download is unavailable.
+- Frontend PR #71: initial validation attempts are queued; a later run must be checked.
+- These results do not establish a code-test failure. They establish that CI has not provided a usable validation result. Do not merge or deploy based on these CI runs.
+
+### Current status
+Changes are committed to isolated branches and draft PRs only. Production Frontend, Store API, AI Engine, and Firestore Rules remain unchanged.
