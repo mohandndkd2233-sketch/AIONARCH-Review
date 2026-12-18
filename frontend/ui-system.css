@@ -1,0 +1,373 @@
+/* NEXORA AI — Unified Interface System
+   One visual language for buttons, fields and compact actions.
+   Gold stays as a brand accent; primary actions use cyan and blue. */
+:root {
+  --nx-action: #20b9df;
+  --nx-action-hover: #54d5f2;
+  --nx-action-ink: #061725;
+  --nx-secondary-bg: #14233c;
+  --nx-secondary-border: #35506d;
+  --nx-secondary-text: #e6edf7;
+  --nx-danger: #d96b70;
+  --nx-danger-bg: rgba(217, 107, 112, .13);
+  --nx-control-bg: #0b1628;
+  --nx-control-border: #30415b;
+  --nx-control-focus: #00c8f2;
+}
+
+/* Consistent control geometry across every dashboard module */
+#app .main-content button,
+#app .main-content input[type="button"],
+#app .main-content input[type="submit"],
+#app .main-content input[type="reset"] {
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid var(--nx-secondary-border);
+  border-radius: 10px;
+  background: var(--nx-secondary-bg);
+  color: var(--nx-secondary-text);
+  font: 700 13px/1.35 Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+  box-shadow: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app .main-content button:hover:not(:disabled),
+#app .main-content input[type="button"]:hover:not(:disabled),
+#app .main-content input[type="submit"]:hover:not(:disabled),
+#app .main-content input[type="reset"]:hover:not(:disabled) {
+  border-color: #00aeda;
+  background: #1a3150;
+  color: #fff;
+}
+
+#app .main-content button:active:not(:disabled),
+#app .main-content input[type="button"]:active:not(:disabled),
+#app .main-content input[type="submit"]:active:not(:disabled),
+#app .main-content input[type="reset"]:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+#app .main-content button:focus-visible,
+#app .main-content input[type="button"]:focus-visible,
+#app .main-content input[type="submit"]:focus-visible,
+#app .main-content input[type="reset"]:focus-visible {
+  outline: 2px solid rgba(0, 200, 242, .78);
+  outline-offset: 2px;
+}
+
+#app .main-content button:disabled,
+#app .main-content input[type="button"]:disabled,
+#app .main-content input[type="submit"]:disabled,
+#app .main-content input[type="reset"]:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Primary actions */
+#app .main-content .primary-button,
+#app .main-content .add-order-button,
+#app .main-content .save-order-button,
+#app .main-content .products-add-btn,
+#app .main-content .products-empty-state button,
+#app .main-content #saveProductBtn,
+#app .main-content .customer-link-input-group button,
+#app .main-content .customer-link-form button,
+#app .main-content .invoice-export-actions button,
+#app .main-content .invoice-toolbar button,
+#app .main-content .nexora-modal-primary,
+#app .main-content #nxSupportSend,
+#app .main-content #aiBusinessAsk,
+#app .main-content [data-ai-approve] {
+  border: 1px solid #20b9df;
+  background: linear-gradient(135deg, #35c8e8, #267fc0);
+  color: var(--nx-action-ink);
+  box-shadow: 0 5px 16px rgba(0, 200, 242, .18);
+}
+
+#app .main-content .primary-button:hover:not(:disabled),
+#app .main-content .add-order-button:hover:not(:disabled),
+#app .main-content .save-order-button:hover:not(:disabled),
+#app .main-content .products-add-btn:hover:not(:disabled),
+#app .main-content .products-empty-state button:hover:not(:disabled),
+#app .main-content #saveProductBtn:hover:not(:disabled),
+#app .main-content .customer-link-input-group button:hover:not(:disabled),
+#app .main-content .customer-link-form button:hover:not(:disabled),
+#app .main-content .invoice-export-actions button:hover:not(:disabled),
+#app .main-content .invoice-toolbar button:hover:not(:disabled),
+#app .main-content .nexora-modal-primary:hover:not(:disabled),
+#app .main-content #nxSupportSend:hover:not(:disabled),
+#app .main-content #aiBusinessAsk:hover:not(:disabled),
+#app .main-content [data-ai-approve]:hover:not(:disabled) {
+  border-color: var(--nx-action-hover);
+  background: linear-gradient(135deg, #63def5, #329bd5);
+  color: #061725;
+}
+
+/* Secondary / navigation actions */
+#app .main-content .secondary-button,
+#app .main-content .customer-link-open-button,
+#app .main-content #cancelProductBtn,
+#app .main-content #invoiceResetFilters,
+#app .main-content [data-invoice-action="view"],
+#app .main-content .nexora-view-product-btn,
+#app .main-content .nexora-edit-order-btn,
+#app .main-content [data-close-order-modal],
+#app .main-content #nexoraAddEditProduct,
+#app .main-content #nxSupportReset {
+  border: 1px solid var(--nx-secondary-border);
+  background: var(--nx-secondary-bg);
+  color: var(--nx-secondary-text);
+}
+
+/* Destructive actions */
+#app .main-content .product-delete-btn,
+#app .main-content .nexora-remove-product,
+#app .main-content [data-invoice-action="delete"],
+#app .main-content [data-del],
+#app .main-content [data-customer-delete],
+#app .main-content [data-order-action="delete"],
+#app .main-content button[aria-label*="حذف"],
+#app .main-content button[title*="حذف"],
+#app .main-content .product-image-preview-item > button {
+  border: 1px solid rgba(217, 107, 112, .55);
+  background: var(--nx-danger-bg);
+  color: #ffb9bd;
+}
+
+#app .main-content .product-delete-btn:hover:not(:disabled),
+#app .main-content .nexora-remove-product:hover:not(:disabled),
+#app .main-content [data-invoice-action="delete"]:hover:not(:disabled),
+#app .main-content [data-del]:hover:not(:disabled),
+#app .main-content [data-customer-delete]:hover:not(:disabled),
+#app .main-content [data-order-action="delete"]:hover:not(:disabled),
+#app .main-content button[aria-label*="حذف"]:hover:not(:disabled),
+#app .main-content button[title*="حذف"]:hover:not(:disabled),
+#app .main-content .product-image-preview-item > button:hover:not(:disabled) {
+  border-color: var(--nx-danger);
+  background: rgba(217, 107, 112, .24);
+  color: #ffe1e2;
+}
+
+/* Compact icon controls keep their square shape */
+#app .main-content .product-modal-header button,
+#app .main-content .order-modal-header button,
+#app .main-content .product-image-order button {
+  width: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#app .main-content .product-image-order button {
+  width: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+/* Unified form fields: inputs, selects and text areas */
+#app .main-content input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+#app .main-content select,
+#app .main-content textarea {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--nx-control-border);
+  border-radius: 10px;
+  background: var(--nx-control-bg);
+  color: #f4f7fc;
+  font: 400 14px/1.5 Tahoma, Arial, sans-serif;
+  box-shadow: none;
+  outline: none;
+}
+
+#app .main-content textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+#app .main-content input::placeholder,
+#app .main-content textarea::placeholder {
+  color: #7f8da4;
+  opacity: 1;
+}
+
+#app .main-content input:focus,
+#app .main-content select:focus,
+#app .main-content textarea:focus {
+  border-color: var(--nx-control-focus);
+  box-shadow: 0 0 0 3px rgba(0, 200, 242, .12);
+}
+
+#app .main-content input[type="checkbox"],
+#app .main-content input[type="radio"] {
+  accent-color: var(--gold);
+}
+
+/* Keep text-only authentication links and header icon buttons intentional */
+#app .auth-text-button,
+#app .auth-switch button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold);
+  box-shadow: none;
+}
+#app .header-action,
+#app .menu-button {
+  min-height: 38px;
+  padding: 0;
+  border-radius: 10px;
+}
+#app .nexora-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 7px;
+}
+#app .nexora-order-actions button,
+#app .nexora-action-modal button {
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 9px;
+}
+#app .nexora-action-modal .nexora-modal-primary {
+  color: var(--nx-action-ink);
+}
+#app .product-form-actions {
+  gap: 10px;
+}
+#app .product-form-actions button {
+  min-height: 42px;
+  border-radius: 10px;
+}
+#app .product-card-actions button {
+  min-height: 40px;
+  border-radius: 10px;
+}
+#app .invoice-table td button {
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 8px;
+}
+#app .customer-link-open-button {
+  width: 100%;
+}
+
+/* Mobile: comfortable tap targets without oversized controls */
+@media (max-width: 560px) {
+  #app .main-content button,
+  #app .main-content input[type="button"],
+  #app .main-content input[type="submit"],
+  #app .main-content input[type="reset"] {
+    min-height: 42px;
+  }
+  #app .main-content .product-card-actions button {
+    min-height: 40px;
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+}
+
+/* Authentication uses the same primary action color */
+#app .auth-card .primary-button {
+  min-height: 46px;
+  border: 1px solid #20b9df;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #35c8e8, #267fc0);
+  color: #061725;
+  font: 800 14px/1.4 Tahoma, Arial, sans-serif;
+  box-shadow: 0 5px 14px rgba(0, 200, 242, .16);
+}
+#app .auth-card .primary-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #63def5, #329bd5);
+  color: #061725;
+}
+
+
+/* Official visual identity extension: cyan highlights + layered navy surfaces */
+:root {
+  --nx-cyan: #00c8f2;
+  --nx-cyan-soft: rgba(0, 200, 242, .12);
+  --nx-blue: #24466f;
+  --nx-blue-soft: rgba(36, 70, 111, .22);
+  --nx-gold-soft: rgba(233, 174, 54, .12);
+}
+#app .main-content .orders-panel,
+#app .main-content .invoice-table-wrapper,
+#app .main-content .customer-link-card,
+#app .main-content .product-stat-card,
+#app .main-content .nexora-customers-panel,
+#app .main-content .reports-panel,
+#app .main-content .finance-panel {
+  background: linear-gradient(145deg, #101d33, #0b1425);
+  border-color: rgba(0, 200, 242, .16);
+  border-radius: 14px;
+}
+#app .main-content .section-heading h3,
+#app .main-content .products-header h2,
+#app .main-content .invoice-title {
+  text-shadow: 0 0 18px rgba(233, 174, 54, .10);
+}
+#app .main-content .sidebar-link.active {
+  background: linear-gradient(110deg, rgba(233,174,54,.24), rgba(0,200,242,.08));
+  border-right-color: var(--gold);
+  box-shadow: inset 0 0 18px rgba(0,200,242,.045);
+}
+#app .main-content a:not(.sidebar-link) {
+  color: var(--nx-cyan);
+}
+#app .main-content table thead th {
+  background: rgba(20, 35, 60, .72);
+}
+#app .main-content table tbody tr:hover {
+  background: rgba(0, 200, 242, .045);
+}
+#app .main-content .system-status,
+#app .main-content .status-dot {
+  --status-accent: #35c98a;
+}
+#app .main-content .product-images-upload,
+#app .main-content .customer-link-input-group input:focus,
+#app .main-content .products-toolbar input:focus,
+#app .main-content .products-toolbar select:focus {
+  border-color: var(--nx-cyan);
+}
+#app .main-content button:focus-visible,
+#app .main-content input:focus-visible,
+#app .main-content select:focus-visible,
+#app .main-content textarea:focus-visible {
+  outline-color: var(--nx-cyan);
+}
+@media (max-width: 700px) {
+  #app .main-content { padding: 14px; }
+}
+
+
+/* Header controls follow the same navy / cyan action system */
+#app .main-header .header-action,
+#app .main-header .menu-button {
+  min-height: 38px;
+  border: 1px solid #35506d;
+  border-radius: 10px;
+  background: #101d33;
+  color: #69d9f2;
+  box-shadow: none;
+}
+#app .main-header .header-action:hover:not(:disabled),
+#app .main-header .menu-button:hover:not(:disabled) {
+  border-color: #00c8f2;
+  background: #193653;
+  color: #ffffff;
+}
+
+
