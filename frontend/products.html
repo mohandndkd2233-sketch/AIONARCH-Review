@@ -1,0 +1,265 @@
+
+<div class="nexora-products" dir="rtl">
+
+    <!-- PAGE HEADER -->
+    <div class="products-header">
+        <div>
+            <h2>المنتجات والمخزون</h2>
+            <p>إدارة منتجات متجرك ومتابعة توافرها</p>
+        </div>
+
+        <button type="button" id="addProductBtn" class="products-add-btn">
+            + إضافة منتج جديد
+        </button>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="products-stats">
+
+        <div class="product-stat-card">
+            <span>إجمالي المنتجات</span>
+            <strong id="productsTotalCount">0</strong>
+        </div>
+
+        <div class="product-stat-card">
+            <span>المنتجات المتاحة</span>
+            <strong id="productsAvailableCount">0</strong>
+        </div>
+
+        <div class="product-stat-card">
+            <span>المنتجات غير المتاحة</span>
+            <strong id="productsUnavailableCount">0</strong>
+        </div>
+
+        <div class="product-stat-card">
+            <span>المنتج المميز</span>
+            <strong id="featuredProductName">لا يوجد</strong>
+        </div>
+
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+    <div class="products-toolbar">
+
+        <input
+            type="search"
+            id="productsSearch"
+            placeholder="ابحث باسم المنتج..."
+        >
+
+        <select id="productsAvailabilityFilter">
+            <option value="all">كل المنتجات</option>
+            <option value="available">متاح</option>
+            <option value="unavailable">غير متاح</option>
+        </select>
+
+        <select id="productsCategoryFilter">
+            <option value="all">كل التصنيفات</option>
+        </select>
+
+    </div>
+
+    <!-- PRODUCTS LIST -->
+    <div id="productsList" class="products-list">
+
+        <div class="products-empty-state">
+            <div class="products-empty-icon">🛍️</div>
+            <h3>لسه مفيش منتجات</h3>
+            <p>ابدأ بإضافة أول منتج لمتجرك.</p>
+
+            <button type="button" id="emptyAddProductBtn">
+                إضافة أول منتج
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ADD / EDIT PRODUCT MODAL -->
+    <div id="productModal" class="product-modal">
+
+        <div class="product-modal-content">
+
+            <div class="product-modal-header">
+                <h3 id="productModalTitle">إضافة منتج جديد</h3>
+
+                <button
+                    type="button"
+                    id="closeProductModal"
+                    aria-label="إغلاق"
+                >×</button>
+            </div>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="product-form-group">
+                    <label for="productName">اسم المنتج</label>
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="اكتب اسم المنتج"
+                        required
+                    >
+                </div>
+
+                <div class="product-form-group">
+                    <label for="productDescription">وصف المنتج</label>
+                    <textarea
+                        id="productDescription"
+                        placeholder="اكتب وصفًا مختصرًا للمنتج"
+                        rows="3"
+                    ></textarea>
+                </div>
+
+                <div class="product-form-row">
+
+                    <div class="product-form-group">
+                        <label for="productPrice">السعر بالجنيه</label>
+                        <input
+                            type="number"
+                            id="productPrice"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+                    </div>
+
+                    <div class="product-form-group">
+                        <label for="productStock">الكمية بالمخزون</label>
+                        <input
+                            type="number"
+                            id="productStock"
+                            min="0"
+                            step="1"
+                            placeholder="0"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="product-form-group">
+                    <label for="productCategory">تصنيف المنتج</label>
+                    <input
+                        type="text"
+                        id="productCategory"
+                        placeholder="مثال: ملابس، أحذية، إكسسوارات"
+                    >
+                </div>
+
+                <div class="product-form-group">
+                    <label for="productCostPrice">تكلفة شراء الوحدة بالجنيه (اختياري)</label>
+                    <input
+                        type="number"
+                        id="productCostPrice"
+                        min="0"
+                        step="0.01"
+                        placeholder="اتركها فارغة لو التكلفة غير معروفة"
+                    >
+                    <small class="product-field-hint">سعر شراء القطعة الواحدة، وليس سعر بيعها.</small>
+                </div>
+
+                <div class="product-form-group">
+                    <label>ألوان المنتج</label>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <input type="text" id="productColorName" placeholder="اسم اللون مثل أسود" style="flex:1;min-width:130px">
+                        <input type="color" id="productColorHex" value="#000000" aria-label="اختيار درجة اللون" style="width:54px;height:44px;padding:3px;border-radius:9px">
+                        <button type="button" id="addProductColor" style="padding:10px 14px;border-radius:9px">إضافة اللون</button>
+                    </div>
+                    <div id="productColorsList" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+                    <small class="product-field-hint">اكتب اسم اللون بالعربي واختر درجته من مربع الألوان، ثم اضغط إضافة اللون.</small>
+                </div>
+                <div class="product-form-group">
+                    <label for="productSizes">المقاسات المتاحة</label>
+                    <input type="text" id="productSizes" placeholder="S, M, L, XL, XXL">
+                    <small class="product-field-hint">افصل بين المقاسات بفواصل.</small>
+                </div>
+
+                <!-- PRODUCT IMAGES -->
+                <div class="product-form-group">
+
+                    <label>صور المنتج</label>
+
+                    <p class="product-field-hint">
+                        يمكنك اختيار أكثر من صورة من معرض الهاتف.
+                    </p>
+
+                    <label
+                        for="productImages"
+                        class="product-images-upload"
+                    >
+                        <span>＋</span>
+                        <strong>اختيار صور المنتج</strong>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="productImages"
+                        accept="image/*"
+                        multiple
+                        hidden
+                    >
+
+                    <div
+                        id="productImagesPreview"
+                        class="product-images-preview"
+                    ></div>
+
+                </div>
+
+                <!-- FEATURED PRODUCT -->
+                <div class="product-featured-option">
+
+                    <input
+                        type="checkbox"
+                        id="productFeatured"
+                    >
+
+                    <label for="productFeatured">
+                        جعل هذا المنتج المنتج المميز في واجهة المتجر
+                    </label>
+
+                </div>
+
+                <!-- AVAILABILITY -->
+                <div class="product-featured-option">
+
+                    <input
+                        type="checkbox"
+                        id="productActive"
+                        checked
+                    >
+
+                    <label for="productActive">
+                        المنتج متاح للبيع
+                    </label>
+
+                </div>
+
+                <div class="product-form-actions">
+
+                    <button
+                        type="button"
+                        id="cancelProductBtn"
+                    >
+                        إلغاء
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="saveProductBtn"
+                    >
+                        حفظ المنتج
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
