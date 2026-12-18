@@ -584,3 +584,34 @@ After the first report update, the Firestore Rules PR #71 also completed with fa
 shows failed jobs with an empty `steps` array. The job log endpoint still returns `BlobNotFound`. This means the runner did not expose any executed step results; it is not evidence that the new code or tests themselves failed. The exact runner/setup cause remains unknown.
 
 The PRs remain draft and unmerged. No production code or Firestore Rules have been deployed. Resume validation when GitHub Actions provides job steps/logs or when an authorized local Node/Firestore Emulator test environment is available.
+
+
+---
+
+## 16. Main-project integration attempt — 2026-12-18
+
+### Assistant V3 integration PR #72
+- URL: https://github.com/mohandndkd2233-sketch/NEXORA-/pull/72
+- Base: `main`; head: `feat/aionarch-assistant-v3-ui-20261218`.
+- GitHub reports the branch is mergeable after its mergeability calculation, with the feature branch 8 commits ahead and 2 commits behind main at PR creation.
+- PR #72 is draft and unmerged.
+- The feature branch now contains the date-filter execution guard, a matching regression test, corrected static assistant intro copy, and clearer failure guidance. Latest feature branch commit: `84976c1b74497746dfea993b036fb084f454f903`.
+- PR #70 was closed as superseded because its date-filter guard and regression test were applied directly to the feature branch and are now part of PR #72.
+
+### Repeated CI retry results
+- A retry was requested for the failed frontend and Store API jobs.
+- The rerun attempts again failed with no executed steps exposed; GitHub job metadata returned an empty/null steps list and the job-log download returned `BlobNotFound`.
+- PR #72 also triggered frontend validation, which failed before any step became available.
+- This is not evidence that source tests failed; it means there is still no usable CI validation result.
+
+### Why merge was not forced
+- Store API PR #13 changes `worker.js`, and the repository has a production deployment workflow triggered by pushes to `main` when `worker.js` changes. Merging it would trigger a production Worker deployment. It remains draft/unmerged because the required validation could not be obtained.
+- Firestore Rules PR #71 remains draft/unmerged. Its static assertion is not a substitute for Firestore Rules Emulator tests; publishing/merging it without emulator coverage could deny legitimate invoice operations.
+- Assistant V3 PR #72 remains draft/unmerged until its frontend validation is usable and the main-branch integration is reviewed.
+- No production deployment or Firestore Rules publication was initiated.
+
+### Current integration state
+- Assistant V3 changes and the date-filter safety guard are consolidated on the feature branch and proposed for main in PR #72.
+- Store API customer-identity hardening is proposed separately in PR #13.
+- Invoice Firestore rule hardening is proposed separately in PR #71.
+- The main project has not yet received these changes. The remaining blocker is actionable validation, not a lack of a prepared branch/PR.
