@@ -1,0 +1,23 @@
+name: Store API Assistant V2 syntax
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "worker.js"
+      - "tests/**"
+      - ".github/workflows/store-api-assistant-v2.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check worker.js
+      - name: Run Assistant V2 route regression tests
+        run: node --test tests/assistant-v2.routes.test.mjs
