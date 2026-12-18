@@ -347,3 +347,50 @@ The reviewed customer cart sends product IDs, quantities, color, and size, not c
 ## 10. Updated review boundary
 
 The 111-file snapshot does not include the separate `nexora-image-service` source. No live Firebase Rules Emulator run, live Cloudflare runtime inspection, or end-to-end production transaction was performed. Current status is **source-reviewed with outstanding integration/security verification**, not fully security-audited or production-certified.
+
+
+---
+
+## 11. Supplemental test-coverage review — 2026-12-18
+
+### Confirmed gap — Frontend CI tests are mostly source-wiring assertions, not browser-level workflow tests
+
+**Evidence**
+- The frontend validation workflow runs `node --check` against JavaScript files and then `node --test tests/*.test.mjs`.
+- The reviewed Assistant V3 UI test checks markup/script presence, safe `textContent` use, authenticated Store API call strings, verification flags, and theme tokens.
+- The navigation test checks local script existence, anchor targets, and selected page wiring.
+
+**Impact**
+These tests are useful guards against accidental wiring regressions, but they do not prove that login, order creation, invoice updates, WhatsApp review, printing/export, or mobile interactions work in a real browser.
+
+**Required change**
+Add browser-level tests for the critical user journeys, including merchant login/approval, customer checkout, stock decrement and rollback, invoice generation/printing, assistant status updates, WhatsApp review/approval, and owner account management. Keep source-level tests as fast checks, not as substitutes for end-to-end tests.
+
+### Confirmed gap — Store API automated test inventory is narrow relative to the Worker surface
+
+**Evidence**
+- The Store API validation workflow runs `node --check worker.js` and `node --test tests/*.test.mjs`.
+- The current `tests/` directory inventory contains two test files: `assistant-v2.routes.test.mjs` and `egypt-locations-api.test.mjs`.
+- The assistant route suite exercises selected auth/review/idempotency/tenant-scope and source assertions, but does not provide broad route coverage for the full storefront, invoice, owner, stock, and upload flows.
+- The previously identified V3 `/merchant/assistant/status-update` route still lacks a dedicated named route test in the reviewed suite.
+
+**Impact**
+A passing test run would not establish that the full Store API surface is regression-safe. Untested routes and transaction edge cases can break without CI detecting them.
+
+**Required change**
+Build a route coverage matrix from every route branch in `worker.js`; add isolated tests for each protected/public route, invalid payloads, inactive accounts, cross-tenant IDs, idempotent retries, concurrent stock updates, transaction rollback, and audit/read-back failures. Add an explicit V3 status-update route test.
+
+### CI failure investigation — exact cause remains unresolved
+
+**Evidence**
+- The frontend workflow definition runs JavaScript syntax checks followed by the project test files.
+- The Store API workflow definition runs Worker syntax validation followed by its Node test files.
+- GitHub job metadata was retrievable, but downloading the associated job logs returned GitHub's `BlobNotFound` response. The failed step and exact error therefore remain unknown.
+- A later frontend failure was also observed on a temporary `review-export-temp-20261218` branch; it must not be treated as proof that the reviewed Assistant V3 feature branch itself has the same failure.
+
+**Required change**
+Open the individual failed workflow runs in GitHub Actions and inspect the job's step output, or trigger a fresh validation run on the intended source branch and capture the logs while available. Do not guess the failure cause from the red status alone.
+
+### Review boundary update
+
+This pass inspected the workflow definitions and current test files, but did not execute the tests locally or in CI, did not change application source code, and did not run browser automation. The additional findings above are test-coverage gaps, not claims that the untested flows are currently broken.
