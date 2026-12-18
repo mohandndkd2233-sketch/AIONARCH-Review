@@ -1,0 +1,287 @@
+
+/* =========================================
+   NEXORA AI - INVOICES
+   NX-AI-007
+   ========================================= */
+
+.nexora-invoices {
+    direction: rtl;
+    color: #f5f5f5;
+    width: 100%;
+    font-family: inherit;
+}
+
+.nexora-invoices * {
+    box-sizing: border-box;
+}
+
+.nexora-invoices .invoice-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.nexora-invoices .invoice-title {
+    color: #e9ae36;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.nexora-invoices .invoice-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.nexora-invoices .invoice-summary-card {
+    background: #101a2c;
+    border: 1px solid rgba(233, 174, 54, .2);
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.nexora-invoices .invoice-summary-card span {
+    display: block;
+    color: #aab3c2;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.nexora-invoices .invoice-summary-card strong {
+    color: #e9ae36;
+    font-size: 22px;
+}
+
+.nexora-invoices .invoice-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.nexora-invoices .invoice-toolbar input,
+.nexora-invoices .invoice-toolbar select {
+    min-height: 42px;
+    padding: 9px 12px;
+    color: #fff;
+    background: #101a2c;
+    border: 1px solid #344158;
+    border-radius: 8px;
+    outline: none;
+}
+
+.nexora-invoices .invoice-toolbar button {
+    min-height: 42px;
+    padding: 9px 15px;
+    color: #101522;
+    background: #e9ae36;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.nexora-invoices .invoice-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #101a2c;
+    border: 1px solid #26354c;
+    border-radius: 12px;
+}
+
+.nexora-invoices .invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.nexora-invoices .invoice-table th,
+.nexora-invoices .invoice-table td {
+    padding: 13px 11px;
+    text-align: right;
+    border-bottom: 1px solid #26354c;
+    white-space: nowrap;
+}
+
+.nexora-invoices .invoice-table th {
+    color: #e9ae36;
+    font-size: 13px;
+}
+
+.nexora-invoices .invoice-table td {
+    color: #e1e6ef;
+    font-size: 13px;
+}
+
+.nexora-invoices .invoice-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nexora-invoices .invoice-status.paid {
+    color: #65d69a;
+    background: rgba(45, 190, 112, .12);
+}
+
+.nexora-invoices .invoice-status.unpaid {
+    color: #ffb3a8;
+    background: rgba(255, 90, 70, .12);
+}
+
+.nexora-invoices .invoice-status.partial {
+    color: #f2c86e;
+    background: rgba(233, 174, 54, .12);
+}
+
+/* =========================================
+   PRINT - A4 LANDSCAPE
+   THREE INVOICES PER PAGE
+   ========================================= */
+
+.nexora-invoice-print-area {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 7mm;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .nexora-invoice-print-area,
+    .nexora-invoice-print-area * {
+        visibility: visible !important;
+    }
+
+    .nexora-invoice-print-area {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        color: #111 !important;
+        background: #fff !important;
+        direction: rtl;
+    }
+
+    .nexora-invoice-print-page {
+        width: 100%;
+        height: 196mm;
+        display: flex;
+        flex-direction: column;
+        gap: 3mm;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .nexora-invoice-print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+    }
+
+    .nexora-print-invoice {
+        height: calc((196mm - 6mm) / 3);
+        min-height: 0;
+        flex: 1 1 0;
+        overflow: hidden;
+        border: 1px solid #b58a2c !important;
+        border-radius: 2mm;
+        padding: 3mm 5mm;
+        position: relative;
+        color: #111 !important;
+        background: #fff !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        font-size: 10pt;
+    }
+
+    .nexora-print-invoice .print-invoice-number {
+        position: absolute;
+        top: 3mm;
+        right: 4mm;
+        font-size: 10pt;
+        font-weight: 800;
+    }
+
+    .nexora-print-invoice .print-company {
+        text-align: center;
+        margin: 0 auto 3mm;
+    }
+
+    .nexora-print-invoice .print-company img {
+        max-width: 18mm;
+        max-height: 13mm;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto 1mm;
+    }
+
+    .nexora-print-invoice .print-company h2 {
+        color: #9b711c !important;
+        font-size: 17pt;
+        margin: 0;
+    }
+
+    .nexora-print-invoice .print-fields {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2mm 4mm;
+    }
+
+    .nexora-print-invoice .print-field {
+        border-bottom: 1px solid #ddd;
+        padding: 1mm 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .nexora-print-invoice .print-field strong {
+        color: #80601c !important;
+        font-size: 9pt;
+    }
+
+    .nexora-print-invoice .print-total {
+        text-align: left;
+        font-size: 14pt;
+        font-weight: 800;
+        color: #8d681c !important;
+        margin-top: 2mm;
+    }
+
+    .nexora-invoices {
+        display: none !important;
+    }
+}
+
+@media (max-width: 800px) {
+    .nexora-invoices .invoice-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .nexora-invoices .invoice-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nexora-invoices .invoice-summary-card {
+        padding: 12px;
+    }
+
+    .nexora-invoices .invoice-summary-card strong {
+        font-size: 18px;
+    }
+}
