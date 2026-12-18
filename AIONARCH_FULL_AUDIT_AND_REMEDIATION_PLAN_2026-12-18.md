@@ -394,3 +394,102 @@ Open the individual failed workflow runs in GitHub Actions and inspect the job's
 ### Review boundary update
 
 This pass inspected the workflow definitions and current test files, but did not execute the tests locally or in CI, did not change application source code, and did not run browser automation. The additional findings above are test-coverage gaps, not claims that the untested flows are currently broken.
+
+
+---
+
+## 12. Supplemental source security and operational review — 2026-12-18
+
+### Critical — Firestore order and product writes are insufficiently constrained at the rules layer
+
+**Evidence**
+- `firestore.rules` allows an active merchant to create an order when `userId` matches their UID, but does not validate allowed fields, types, quantities, prices, status transitions, or stock invariants.
+- Order updates only require the existing and resulting `userId` to match the caller. This permits the client to alter other order fields without a field allowlist.
+- Product create/update similarly checks tenant UID but does not constrain mutable fields, types, stock bounds, or price values.
+- Expense create/update is also tenant-scoped but has no field/type allowlist.
+- Invoice update contains an OR condition: when `orderId` remains equal to its existing value, the rule permits the update without applying the status-only affected-key restriction. Therefore the intended status-only restriction is bypassed for ordinary same-order invoice updates.
+
+**Impact**
+Tenant ownership is checked, but the rules do not enforce important business invariants. A compromised merchant session or unintended client code could write inconsistent order, product, expense, or invoice data directly, bypassing server-side validation used by selected routes.
+
+**Required change**
+Define collection-specific allowed fields, required fields, types, numeric bounds, immutable ownership/relationship fields, and valid status transitions. For invoices, replace the OR condition with an unconditional affected-key allowlist and explicit immutable orderId check. Move sensitive inventory and financial mutations to trusted server routes where feasible. Add Firestore Rules Emulator tests for both allowed and denied writes before deployment.
+
+### Confirmed — Owner account listing is hard-limited to 100 records
+
+**Evidence**
+- Store API `listOwnerAccounts` issues a Firestore query with `limit: 100` and returns that result directly.
+- The owner frontend renders the returned array and has no cursor/page token flow in the reviewed implementation.
+
+**Impact**
+Accounts beyond the first 100 cannot be browsed or managed from the owner screen.
+
+**Required change**
+Implement cursor-based pagination with a stable order, explicit next-page state, and tests above 100 accounts. Do not simply increase the fixed limit.
+
+### Confirmed — Store API CORS allows every origin
+
+**Evidence**
+- Store API response headers set `Access-Control-Allow-Origin: *` for all routes.
+- The AI Engine and standalone Assistant V3 planner also use wildcard CORS.
+
+**Impact**
+Wildcard CORS does not bypass bearer-token authentication by itself, but unnecessarily permits arbitrary websites to make browser requests to these APIs. It increases exposure to browser-based abuse and makes the intended frontend boundary unclear.
+
+**Required change**
+Use an explicit allowlist for known production/preview origins where browser access is required. Keep non-browser service-to-service routes separate where possible. Test OPTIONS and error responses as well as normal responses.
+
+### Confirmed — Legacy invoice status writer remains active in the frontend
+
+**Evidence**
+- `invoices.js` still defines and exports `updateInvoicesStatusByAssistant`.
+- That function reads merchant invoices directly from Firestore, updates statuses through client-side batches, and writes `assistantActionLogs`.
+- The V3 assistant uses the Store API status-update route instead, so there are two distinct write/audit paths.
+
+**Impact**
+The application has more than one implementation of assistant-driven invoice status changes, with different audit schemas and authorization/verification behavior. This can cause inconsistent history and makes it harder to prove which path changed a record.
+
+**Required change**
+Search all callers and remove or disable the legacy assistant export after confirming no production feature depends on it. Keep ordinary manual invoice status changes only if they are intentionally supported and audited under a documented policy.
+
+### Confirmed — Authentication registration can leave an orphan Firebase Auth account
+
+**Evidence**
+- Registration creates the Firebase Authentication user first, then writes the pending Firestore `users/{uid}` document.
+- On a Firestore write failure, the catch path attempts to sign out; it does not delete the just-created Authentication account.
+- The login gate blocks accounts with no corresponding Firestore user document.
+
+**Impact**
+A failed profile write can leave an Auth account that cannot complete the normal login flow, while the user may be unable to register again with the same email.
+
+**Required change**
+Add a recoverable registration state: retry/create the pending profile on next authenticated sign-in, or use a trusted server-side registration workflow with safe cleanup. Do not silently delete accounts without verifying ownership and handling partial failures.
+
+### Confirmed — Local-only invoice storage can diverge from cloud state
+
+**Evidence**
+- `invoices.js` maintains a UID-scoped localStorage invoice copy and separately syncs to Firestore.
+- The sync function returns structured failure reasons, but the UI and workflows must be checked to ensure unsynced invoices are clearly identified and never treated as backed up.
+- Deletion of an invoice also mutates the linked order with an invoiceDeleted marker, so recovery and reconciliation need to cover both documents.
+
+**Impact**
+A device-local invoice may appear available on one device but not another. Users may mistake a local copy for a cloud-backed record, and recovery after device/browser data loss is not guaranteed.
+
+**Required change**
+Show explicit sync state per invoice, provide retry/reconciliation, and test local-only, cloud-only, duplicate, partial-sync, and delete/restore scenarios. Never label localStorage as a backup.
+
+### Confirmed — Registration password minimum is six characters
+
+**Evidence**
+- Frontend registration accepts passwords at six characters or more.
+- Firebase Authentication may enforce its own project policy, but no stronger application-level password policy is present in the reviewed client code.
+
+**Impact**
+The frontend accepts weak passwords that may be rejected only if a stronger Firebase project policy is configured; if not, weak credentials are allowed.
+
+**Required change**
+Review Firebase Authentication password policy and enable an appropriate minimum/strength policy there. Keep client validation aligned, but treat server/provider enforcement as authoritative.
+
+### Review boundary update
+
+These findings come from source inspection of the current original branches. No Firestore Rules Emulator suite, live registration failure simulation, browser end-to-end suite, or production CORS test was run in this pass. Findings are source-level risks and should be validated in a safe preview/test project before production rule changes.
