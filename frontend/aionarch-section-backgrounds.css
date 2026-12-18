@@ -1,0 +1,401 @@
+/* AIONARCH — immersive image-backed section surfaces (desktop + mobile) */
+:root{--aion-section-overlay:rgba(4,11,25,.72);--aion-section-line:rgba(93,190,230,.2)}
+.main-content{position:relative;isolation:isolate;background:radial-gradient(ellipse at 12% 8%,rgba(0,139,214,.13),transparent 34%),radial-gradient(ellipse at 88% 82%,rgba(233,174,54,.09),transparent 32%),#070d1b}
+.main-content:before{content:"";position:fixed;inset:70px 0 0;z-index:-1;pointer-events:none;opacity:.42;background-image:linear-gradient(135deg,rgba(4,10,24,.25),rgba(4,10,24,.82)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cg fill='none' stroke='%230b9bd5' stroke-opacity='.28'%3E%3Cpath d='M0 620 120 520 210 570 330 390 430 470 560 260 650 330 770 170 880 300 990 130 1200 280' stroke-width='3'/%3E%3Cpath d='M0 690 160 590 270 650 390 470 510 540 640 360 760 420 900 270 1030 380 1200 250'/%3E%3Ccircle cx='770' cy='170' r='100'/%3E%3Ccircle cx='770' cy='170' r='145'/%3E%3C/g%3E%3C/svg%3E");background-size:cover;background-position:center}
+.main-content :is(.home-section,.orders-section,.page-section){position:relative;isolation:isolate;border:1px solid rgba(85,164,212,.16);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,rgba(8,20,40,.88),rgba(5,12,27,.93));box-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)}
+.main-content :is(.home-section,.orders-section,.page-section):before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.34;background-repeat:no-repeat;background-position:center;background-size:cover;mix-blend-mode:screen}
+.main-content :is(.home-section,.orders-section,.page-section)>*{position:relative;z-index:1}
+#home:before{opacity:.25;background-image:linear-gradient(110deg,rgba(4,11,25,.35),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cg fill='none' stroke='%2300a9ef' stroke-opacity='.65'%3E%3Cpath d='M0 470h1200M0 500h1200'/%3E%3Cpath d='M80 470V330h70v140m28 0V260h95v210m35 0V350h80v120m55 0V210h110v260m35 0V300h75v170m45 0V170h100v300m45 0V270h90v200m40 0V330h85v140' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E")}
+#orders:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%2300b8ed' stroke-width='5' stroke-opacity='.72'%3E%3Cpath d='M520 210 690 110l170 100v210L690 620 520 520Z'/%3E%3Cpath d='m520 210 170 105 170-105M690 315v305M610 160l170 105'/%3E%3C/g%3E%3C/svg%3E")}
+#products:before,#nexoraProductsSection:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%23e9ae36' stroke-width='5' stroke-opacity='.65'%3E%3Cpath d='M470 240h260l-25 330H495Z M470 240l50-110h160l50 110M555 240v-65q0-65 65-65t65 65v65'/%3E%3C/g%3E%3C/svg%3E")}
+#customers:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%2300b8ed' stroke-width='5' stroke-opacity='.65'%3E%3Ccircle cx='600' cy='220' r='75'/%3E%3Ccircle cx='440' cy='280' r='55'/%3E%3Ccircle cx='760' cy='280' r='55'/%3E%3Cpath d='M450 520q0-180 150-180t150 180M320 500q0-125 120-125m320 0q120 0 120 125'/%3E%3C/g%3E%3C/svg%3E")}
+#finance:before,#invoices:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%23e9ae36' stroke-width='5' stroke-opacity='.68'%3E%3Crect x='470' y='110' width='260' height='470' rx='24'/%3E%3Cpath d='M525 220h150M525 300h150M525 380h100M525 470h150'/%3E%3Ccircle cx='680' cy='480' r='24'/%3E%3C/g%3E%3C/svg%3E")}
+#reports:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%2300b8ed' stroke-width='6' stroke-opacity='.7'%3E%3Cpath d='M340 560V390h110v170m55 0V280h110v280m55 0V180h110v380'/%3E%3Cpath d='m300 330 170-90 150 40 210-160'/%3E%3C/g%3E%3C/svg%3E")}
+#assistant:before{opacity:.42;background-image:linear-gradient(110deg,rgba(4,11,25,.16),rgba(4,11,25,.83)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%2300b8ed' stroke-width='5' stroke-opacity='.7'%3E%3Ccircle cx='850' cy='300' r='170'/%3E%3Ccircle cx='850' cy='300' r='125'/%3E%3Cpath d='M760 290q90-140 180 0v90q-90 100-180 0Z M790 300h30m60 0h30M815 360q35 25 70 0'/%3E%3Cpath d='M600 120 850 35l250 85M600 500l250 130 250-130'/%3E%3C/g%3E%3C/svg%3E")}
+#support:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%2300b8ed' stroke-width='6' stroke-opacity='.65'%3E%3Cpath d='M430 350a170 170 0 0 1 340 0v100h-75V350a95 95 0 0 0-190 0v100h-75Z'/%3E%3Cpath d='M430 420h-70v110h100V420m310 0h70v110H740V420M600 570h90'/%3E%3C/g%3E%3C/svg%3E")}
+#settings:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%23e9ae36' stroke-width='6' stroke-opacity='.65'%3E%3Ccircle cx='600' cy='350' r='180'/%3E%3Ccircle cx='600' cy='350' r='75'/%3E%3Cpath d='M600 120v90m0 280v90M370 350h90m280 0h90M438 188l64 64m196 196 64 64m0-324-64 64m-196 196-64 64'/%3E%3C/g%3E%3C/svg%3E")}
+#customer-links:before{background-image:linear-gradient(110deg,rgba(4,11,25,.2),rgba(4,11,25,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%2300b8ed' stroke-width='7' stroke-opacity='.65'%3E%3Cpath d='M520 250 450 320a95 95 0 0 0 135 135l90-90M680 450l70-70a95 95 0 0 0-135-135l-90 90'/%3E%3C/g%3E%3C/svg%3E")}
+#home .welcome-section{background:linear-gradient(100deg,rgba(5,14,30,.68),rgba(5,14,30,.3)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 500'%3E%3Cg fill='none' stroke='%2300b8ed' stroke-opacity='.55'%3E%3Cpath d='M0 420 120 320 240 390 390 210 520 330 670 130 800 250 950 80 1100 220 1240 70 1400 190' stroke-width='5'/%3E%3Ccircle cx='950' cy='160' r='95' stroke='%23e9ae36' stroke-width='3'/%3E%3Ccircle cx='950' cy='160' r='135' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") center/cover}
+.main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel,.section-heading){background-color:rgba(8,19,38,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(105,183,222,.2)}
+.main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel){box-shadow:0 10px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)}
+@media(max-width:900px){.main-content{padding:16px}.main-content:before{inset:60px 0 0;background-position:55% center}.main-content :is(.home-section,.orders-section,.page-section){border-radius:17px}.main-content :is(.home-section,.orders-section,.page-section):before{opacity:.25;background-position:62% center}.main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel){backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+@media(max-width:600px){.main-content{padding:10px}.main-content :is(.home-section,.orders-section,.page-section){border-radius:14px}.main-content :is(.home-section,.orders-section,.page-section):before{opacity:.28;background-position:65% center;background-size:auto 100%}.main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel){background-color:rgba(7,17,34,.84)}#home .welcome-section{padding:18px 15px;min-height:190px;background-position:60% center}.main-content .section-heading{background:transparent}}
+@media(prefers-reduced-motion:reduce){.main-content *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* AIONARCH — real photographic section backgrounds */
+.main-content :is(.home-section,.orders-section,.page-section):before{
+  opacity:.68;
+  mix-blend-mode:normal;
+  background-size:cover;
+  background-position:center;
+}
+#home:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.82),rgba(4,11,25,.42)),url("https://ngxptechnologies.com/Command-Centers-%26-Decision-Dashboards.jpg");
+}
+#orders:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.82),rgba(4,11,25,.36)),url("https://www.gmidistribution.co.uk/assets/img/fulfilmentheroimage.png");
+}
+#products:before,#nexoraProductsSection:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.84),rgba(4,11,25,.38)),url("https://www.indfix.com/pictures/blog/large/leveraging-data-driven-insights-to-improve-e-commerce-inventory-management_1.webp");
+}
+#customers:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.84),rgba(4,11,25,.38)),url("https://www.clari.com/globalassets/blog/0986_header_1782x932_blog-34.jpg");
+}
+#finance:before,#invoices:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.84),rgba(4,11,25,.36)),url("https://best-festgeld.com/images/hero-main.jpg");
+}
+#reports:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.82),rgba(4,11,25,.36)),url("https://confidenceos.ai/assets/dashboard-chaos-D8jmyjYj.jpg");
+}
+#assistant:before{
+  opacity:.72;
+  background-image:linear-gradient(90deg,rgba(4,11,25,.76),rgba(4,11,25,.3)),url("https://images.unsplash.com/photo-1755853913084-c55e7ef1746b?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000");
+}
+#support:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.82),rgba(4,11,25,.32)),url("https://tcksports.com/cdn/shop/files/i-need-a-background-with-dark-gradient-color-on-the-left-and-a-customer-support-person-image-with-no-branding.png?v=1769615982&width=1400");
+}
+#settings:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.84),rgba(4,11,25,.36)),url("https://images.pexels.com/photos/9242924/pexels-photo-9242924.jpeg?auto=compress&dpr=1&h=750&w=1260");
+}
+#customer-links:before{
+  background-image:linear-gradient(90deg,rgba(4,11,25,.82),rgba(4,11,25,.32)),url("https://synthese.de/templates/yootheme/cache/92/weltweite-digitalisierung-1024x768-922a63df.jpeg");
+}
+@media(max-width:900px){
+  .main-content :is(.home-section,.orders-section,.page-section):before{opacity:.58;background-position:center;background-size:cover}
+}
+@media(max-width:600px){
+  .main-content :is(.home-section,.orders-section,.page-section):before{opacity:.52;background-position:center;background-size:cover}
+}
+
+
+/* AIONARCH — photo-first surfaces: remove opaque navy panels */
+:root{
+  --aion-section-overlay:transparent;
+  --aion-section-line:rgba(74,220,255,.62);
+}
+.main-content{
+  background:transparent!important;
+}
+.main-content:before{display:none!important}
+.main-content :is(.home-section,.orders-section,.page-section){
+  background:transparent!important;
+  box-shadow:none!important;
+  border:1px solid rgba(91,211,244,.38)!important;
+}
+.main-content :is(.home-section,.orders-section,.page-section):before{
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:cover!important;
+  filter:none!important;
+}
+#home:before{
+  background-image:url("https://ngxptechnologies.com/Command-Centers-%26-Decision-Dashboards.jpg")!important;
+}
+#orders:before{
+  background-image:url("https://www.gmidistribution.co.uk/assets/img/fulfilmentheroimage.png")!important;
+}
+#products:before,#nexoraProductsSection:before{
+  background-image:url("https://www.indfix.com/pictures/blog/large/leveraging-data-driven-insights-to-improve-e-commerce-inventory-management_1.webp")!important;
+}
+#customers:before{
+  background-image:url("https://www.clari.com/globalassets/blog/0986_header_1782x932_blog-34.jpg")!important;
+}
+#finance:before,#invoices:before{
+  background-image:url("https://best-festgeld.com/images/hero-main.jpg")!important;
+}
+#reports:before{
+  background-image:url("https://confidenceos.ai/assets/dashboard-chaos-D8jmyjYj.jpg")!important;
+}
+#assistant:before{
+  background-image:url("https://images.unsplash.com/photo-1755853913084-c55e7ef1746b?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000")!important;
+}
+#support:before{
+  background-image:url("https://tcksports.com/cdn/shop/files/i-need-a-background-with-dark-gradient-color-on-the-left-and-a-customer-support-person-image-with-no-branding.png?v=1769615982&width=1400")!important;
+}
+#settings:before{
+  background-image:url("https://images.pexels.com/photos/9242924/pexels-photo-9242924.jpeg?auto=compress&dpr=1&h=750&w=1260")!important;
+}
+#customer-links:before{
+  background-image:url("https://synthese.de/templates/yootheme/cache/92/weltweite-digitalisierung-1024x768-922a63df.jpeg")!important;
+}
+/* Let each photo show through every content surface instead of dark glass cards. */
+.main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel,.section-heading,.welcome-section){
+  background:rgba(7,18,35,.10)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.10)!important;
+  border-color:rgba(91,211,244,.55)!important;
+}
+.main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel) :is(h1,h2,h3,h4,p,label,span,strong,td,th){
+  text-shadow:0 1px 3px rgba(0,0,0,.72);
+}
+.main-content :is(h1,h2,h3,h4,.section-header h2,.nx-a2-heading h2){
+  color:#ffe18a!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.85)!important;
+}
+.main-content :is(p,label,.nx-a2-muted,.section-header p){
+  color:#f4f8ff!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.9)!important;
+}
+.main-content :is(.primary-button,.secondary-button,.nx-a2-button,button:not(.header-action)){
+  background:linear-gradient(120deg,#19d5ef,#347dff)!important;
+  color:#041326!important;
+  border:1px solid rgba(185,247,255,.9)!important;
+  box-shadow:0 5px 18px rgba(0,190,255,.24)!important;
+  text-shadow:none!important;
+}
+.main-content :is(.primary-button,.secondary-button,.nx-a2-button,button:not(.header-action)):hover{
+  background:linear-gradient(120deg,#8af4ff,#79a9ff)!important;
+  color:#06172c!important;
+}
+.main-content :is(input,select,textarea){
+  background:rgba(5,16,31,.42)!important;
+  color:#fff!important;
+  border-color:rgba(119,225,255,.72)!important;
+}
+.main-content :is(input,select,textarea)::placeholder{color:#e1edfa!important;opacity:.82}
+.main-content :is(.nx-a2-tag,.nx-assistant-eyebrow,.nx-ai-eyebrow){
+  color:#8ff3ff!important;
+  border-color:rgba(143,243,255,.78)!important;
+}
+@media(max-width:900px){
+  .main-content :is(.home-section,.orders-section,.page-section):before{
+    opacity:1!important;background-position:center!important;background-size:cover!important;
+  }
+  .main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel,.section-heading,.welcome-section){
+    background:rgba(7,18,35,.08)!important;
+  }
+}
+@media(max-width:600px){
+  .main-content :is(.home-section,.orders-section,.page-section):before{
+    opacity:1!important;background-position:center!important;background-size:cover!important;
+  }
+  .main-content :is(.stat-card,.module-card,.orders-panel,.nx-a2-panel,.section-heading,.welcome-section){
+    background:rgba(7,18,35,.08)!important;
+  }
+}
+
+
+/* AIONARCH — high-visibility typography across every app section */
+.main-content,
+.main-content :is(div,span,p,label,small,strong,b,em,i,li,a,td,th,caption,summary,dt,dd,legend){
+  color:#f4f8ff!important;
+}
+.main-content :is(h1,h2,h3,h4,h5,h6,.section-header h2,.nx-a2-heading h2){
+  color:#ffe6a0!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.9)!important;
+}
+.main-content :is(.muted,.text-muted,.description,.subtitle,.helper-text,.nx-a2-muted,.section-header p){
+  color:#e5f2ff!important;
+  opacity:1!important;
+}
+.main-content :is(a,.link,.text-link){
+  color:#8ceeff!important;
+}
+.main-content :is(.price,.amount,.total,.stat-value,.metric-value,.highlight,.accent,.gold,.text-gold){
+  color:#ffd978!important;
+}
+.main-content :is(button,.primary-button,.secondary-button,.nx-a2-button){
+  color:#041326!important;
+}
+.main-content :is(input,select,textarea,option){
+  color:#ffffff!important;
+}
+.main-content :is(input,select,textarea)::placeholder{
+  color:#dcecff!important;
+  opacity:1!important;
+}
+.main-content :is(table,thead,tbody,tr,td,th){
+  color:#f4f8ff!important;
+}
+.main-content :is(.disabled,[disabled]){
+  color:#c6d3e4!important;
+}
+
+/* Readability glass: localized to orders and invoices; photographs remain visible */
+#orders .section-heading,#orders .orders-summary .stat-card,#orders .orders-panel{
+ background:rgba(3,12,27,.66)!important;border:1px solid rgba(111,220,255,.42)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.24)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)
+}
+#orders .orders-toolbar :is(input,select){background:rgba(2,9,22,.82)!important;color:#fff!important;border:1px solid rgba(130,218,255,.62)!important}
+#orders .orders-table{background:transparent!important}
+#orders .orders-table thead,#orders .orders-table th{background:rgba(2,9,22,.82)!important;color:#ffe29a!important;text-shadow:0 1px 4px #000!important}
+#orders .orders-table td{background:rgba(3,12,27,.58)!important;color:#f7fbff!important;text-shadow:0 1px 4px #000!important;border-bottom:1px solid rgba(150,205,235,.2)!important}
+#orders .orders-table tbody tr:nth-child(even) td{background:rgba(9,24,43,.7)!important}
+#orders .orders-empty{background:rgba(3,12,27,.62)!important;color:#f7fbff!important;border-radius:12px}
+#invoices .nexora-invoices .invoice-header,#invoices .nexora-invoices .invoice-toolbar{
+ padding:14px;border-radius:14px;background:rgba(3,12,27,.62)!important;border:1px solid rgba(111,220,255,.4);
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)
+}
+#invoices .nexora-invoices .invoice-title{color:#ffe29a!important;text-shadow:0 2px 6px #000!important}
+#invoices .nexora-invoices .invoice-summary-card{
+ background:rgba(3,12,27,.68)!important;border:1px solid rgba(111,220,255,.42)!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.22)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)
+}
+#invoices .nexora-invoices .invoice-summary-card span{color:#eaf4ff!important;text-shadow:0 1px 4px #000!important}
+#invoices .nexora-invoices .invoice-summary-card strong{color:#ffe29a!important;text-shadow:0 1px 4px #000!important}
+#invoices .nexora-invoices .invoice-toolbar :is(input,select){background:rgba(2,9,22,.84)!important;color:#fff!important;border-color:rgba(130,218,255,.62)!important}
+#invoices .nexora-invoices .invoice-table-wrapper{
+ background:rgba(3,12,27,.7)!important;border:1px solid rgba(111,220,255,.44)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.24)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)
+}
+#invoices .nexora-invoices .invoice-table{background:transparent!important}
+#invoices .nexora-invoices .invoice-table th{color:#ffe29a!important;background:rgba(2,9,22,.84)!important;text-shadow:0 1px 4px #000!important}
+#invoices .nexora-invoices .invoice-table td{color:#f7fbff!important;background:rgba(3,12,27,.56)!important;text-shadow:0 1px 4px #000!important}
+#invoices .nexora-invoices .invoice-table tbody tr:nth-child(even) td{background:rgba(9,24,43,.72)!important}
+@media(max-width:680px){
+ #orders .section-heading,#orders .orders-summary .stat-card,#orders .orders-panel,
+ #invoices .nexora-invoices .invoice-header,#invoices .nexora-invoices .invoice-summary-card,
+ #invoices .nexora-invoices .invoice-toolbar,#invoices .nexora-invoices .invoice-table-wrapper{
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)
+ }
+}
+
+/* Stronger readable row glass: prioritize customer and governorate columns */
+#orders .orders-table-wrapper{
+ background:rgba(3,10,23,.42)!important;
+ border:1px solid rgba(111,220,255,.48)!important;
+ border-radius:12px;overflow-x:auto;
+}
+#orders table.orders-table tbody tr td{
+ background:rgba(3,10,23,.78)!important;
+ color:#fff!important;
+ opacity:1!important;
+ text-shadow:0 1px 3px rgba(0,0,0,.95)!important;
+ border-bottom:1px solid rgba(170,215,245,.22)!important;
+}
+#orders table.orders-table tbody tr:nth-child(even) td{
+ background:rgba(7,19,36,.84)!important;
+}
+#orders table.orders-table tbody tr td:nth-child(2),
+#orders table.orders-table tbody tr td:nth-child(3){
+ background:rgba(2,9,21,.88)!important;
+ color:#ffffff!important;
+ font-weight:700!important;
+ text-shadow:0 1px 4px #000!important;
+}
+#orders table.orders-table thead th{
+ background:rgba(2,8,19,.92)!important;
+ color:#ffe29a!important;
+ font-weight:800!important;
+ text-shadow:0 1px 4px #000!important;
+ border-bottom:1px solid rgba(111,220,255,.45)!important;
+}
+#orders table.orders-table tbody tr:hover td{
+ background:rgba(11,37,60,.92)!important;
+}
+@media(max-width:680px){
+ #orders .orders-table-wrapper{background:rgba(3,10,23,.52)!important}
+ #orders table.orders-table tbody tr td{background:rgba(3,10,23,.84)!important}
+ #orders table.orders-table tbody tr td:nth-child(2),
+ #orders table.orders-table tbody tr td:nth-child(3){background:rgba(2,9,21,.93)!important}
+}
+
+
+/* AIONARCH — consistent translucent row backing across data sections.
+   Customers and Customer Links are intentionally excluded. */
+.main-content :is(#home,#orders,#invoices,#products,#reports,#assistant,#support,#settings)
+ :is(table:not(.no-row-glass),.data-table,.records-table,.nx-data-table) tbody tr td{
+  background:rgba(3,11,25,.76)!important;
+  color:#f7fbff!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.96)!important;
+  border-bottom:1px solid rgba(151,211,239,.24)!important;
+}
+.main-content :is(#home,#orders,#invoices,#products,#reports,#assistant,#support,#settings)
+ :is(table:not(.no-row-glass),.data-table,.records-table,.nx-data-table) tbody tr:nth-child(even) td{
+  background:rgba(8,22,40,.84)!important;
+}
+.main-content :is(#home,#orders,#invoices,#products,#reports,#assistant,#support,#settings)
+ :is(table:not(.no-row-glass),.data-table,.records-table,.nx-data-table) thead th{
+  background:rgba(2,8,19,.91)!important;
+  color:#ffe29a!important;
+  text-shadow:0 1px 4px #000!important;
+  border-bottom:1px solid rgba(111,220,255,.42)!important;
+}
+.main-content :is(#home,#orders,#invoices,#products,#reports,#assistant,#support,#settings)
+ :is(table:not(.no-row-glass),.data-table,.records-table,.nx-data-table) tbody tr:hover td{
+  background:rgba(12,37,61,.91)!important;
+}
+@media(max-width:680px){
+ .main-content :is(#home,#orders,#invoices,#products,#reports,#assistant,#support,#settings)
+  :is(table:not(.no-row-glass),.data-table,.records-table,.nx-data-table) tbody tr td{
+   background:rgba(3,11,25,.84)!important;
+  }
+ .main-content :is(#home,#orders,#invoices,#products,#reports,#assistant,#support,#settings)
+  :is(table:not(.no-row-glass),.data-table,.records-table,.nx-data-table) tbody tr:nth-child(even) td{
+   background:rgba(8,22,40,.9)!important;
+  }
+}
+/* Explicitly keep these two sections free of the new row-glass treatment. */
+#customers :is(table,.data-table,.records-table,.nx-data-table) tbody tr td,
+#customer-links :is(table,.data-table,.records-table,.nx-data-table) tbody tr td{
+ background:initial!important;
+ text-shadow:inherit!important;
+}
+
+/* Assistant text glass: keep photographic background visible */
+#assistant .nx-a2-panel{
+ background:rgba(3,12,27,.30)!important;
+ border:1px solid rgba(111,220,255,.34)!important;
+ box-shadow:0 10px 26px rgba(0,0,0,.20)!important;
+ backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+#assistant .nx-a2-heading{
+ background:rgba(3,12,27,.42)!important;
+ border:1px solid rgba(111,220,255,.30)!important;
+ border-radius:16px;padding:16px!important;
+ backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+#assistant .nx-a2-panel > .nx-a2-muted,
+#assistant .nx-a2-panel > .nx-a2-status,
+#assistant .nx-a2-panel > .nx-assistant-result,
+#assistant .nx-a2-panel > .nx-smart-action-history,
+#assistant .nx-a2-panel > p:not(.nx-a2-actions),
+#assistant .nx-a2-panel > label,
+#assistant #nxBusinessAlerts,
+#assistant #nxSmartActionHistory,
+#assistant #nxA2OrderTotals,
+#assistant #nxA2Warnings,
+#assistant #nxA2Unassigned{
+ display:block;padding:11px 14px!important;margin:10px 0!important;
+ border-radius:11px!important;background:rgba(2,9,22,.80)!important;
+ border:1px solid rgba(127,202,235,.30)!important;color:#f4f8ff!important;
+ text-shadow:0 1px 3px rgba(0,0,0,.95)!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.18)!important;
+}
+#assistant .nx-a2-panel .nx-a2-subtitle{
+ background:rgba(2,9,22,.64)!important;border:1px solid rgba(127,202,235,.30)!important;
+ border-radius:12px!important;padding:10px 13px!important;
+}
+#assistant .nx-a2-panel :is(.nx-a2-grid,.nx-a2-group-toolbar,.nx-a2-actions){
+ background:rgba(3,12,27,.34)!important;border-radius:12px;padding:8px!important;
+}
+#assistant .nx-a2-panel :is(label,.nx-a2-muted,.nx-a2-status,.nx-assistant-result,.nx-smart-action-history){
+ color:#f4f8ff!important;opacity:1!important;
+}
+#assistant .nx-a2-panel :is(input,select,textarea){
+ background:rgba(2,8,20,.90)!important;color:#fff!important;
+ border:1px solid rgba(132,214,248,.58)!important;
+}
+#assistant .nx-a2-panel :is(input,select,textarea)::placeholder{color:#dcecff!important;opacity:1!important}
+#assistant .nx-a2-panel :is(.nx-a2-tag,.nx-a2-subtitle h3){
+ color:#ffe6a0!important;text-shadow:0 1px 4px #000!important;
+}
+#assistant .nx-a2-panel :is(li,.alert-item,.history-item){
+ background:rgba(2,9,22,.80)!important;color:#f4f8ff!important;
+ border:1px solid rgba(127,202,235,.25)!important;border-radius:9px;padding:9px 12px;
+}
+@media(max-width:680px){
+ #assistant .nx-a2-panel{background:rgba(3,12,27,.38)!important}
+ #assistant .nx-a2-panel > .nx-a2-muted,
+ #assistant .nx-a2-panel > .nx-a2-status,
+ #assistant .nx-a2-panel > .nx-assistant-result,
+ #assistant .nx-a2-panel > .nx-smart-action-history,
+ #assistant .nx-a2-panel > p:not(.nx-a2-actions),
+ #assistant #nxBusinessAlerts,#assistant #nxSmartActionHistory{
+  background:rgba(2,9,22,.86)!important;padding:12px!important;
+ }
+}
